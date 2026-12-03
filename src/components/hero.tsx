@@ -73,7 +73,7 @@ export function Hero() {
       )}
     >
       {/* Background layers */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_#1a1546_0%,_#0a0b1e_55%,_#06071a_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,#1a1546_0%,#0a0b1e_55%,#06071a_100%)]" />
       <div className="starfield absolute inset-0 -z-10 opacity-70" />
       <div className="starfield absolute inset-0 -z-10 animate-twinkle [background-position:60px_40px,0_0]" />
 
