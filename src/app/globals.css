@@ -230,3 +230,17 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+@keyframes boxspin {
+  from { transform: rotateY(-28deg); }
+  50% { transform: rotateY(28deg); }
+  to { transform: rotateY(-28deg); }
+}
+
+.box-spin {
+  animation: boxspin 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+.box-spin.is-paused {
+  animation-play-state: paused;
+}
