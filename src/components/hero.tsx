@@ -120,7 +120,7 @@ export function Hero() {
             Beli Boneka
           </a>
           <a
-            href="#find"
+            href="/find"
             className="w-full border border-cyber bg-cyber/5 px-8 py-3.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-cyber transition-all hover:bg-cyber/15 hover:shadow-[0_0_28px_rgba(0,240,255,0.5)] clip-chamfer-sm sm:w-auto"
           >
             Cari Boneka Disini

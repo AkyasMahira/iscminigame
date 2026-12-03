@@ -30,6 +30,8 @@ src/
   app/
     layout.tsx        root layout: fonts (Orbitron, Plus Jakarta), metadata, <html lang="id">
     page.tsx          Navbar → <main> Hero, NewsSection, Leaderboard, ContactFooter
+    buy/page.tsx      /buy route shell → components/buy/buy-boneka
+    find/page.tsx     /find route shell → components/find/find-boneka
     globals.css       @theme tokens, keyframes, utilities (see Styling)
   components/
     chamfer-box.tsx   ChamferBox (angled-corner bordered container)
@@ -42,16 +44,20 @@ src/
     model-viewer.tsx  ModelViewer: wraps @google/model-viewer, dynamic-imported in an effect
     navbar.tsx        Navbar (client)
     news-section.tsx  NewsSection (client); uses ModelViewer with /models/wowon.glb
+    buy/              buy-boneka.tsx (4-step checkout, client), boneka-box.tsx (CSS 3D box,
+                      EDITIONS), shipping-form.tsx (Shipping type, validateShipping)
+    find/             find-boneka.tsx (code search + NFC, client), use-nfc.ts (Web NFC hook),
+                      profile-preview.tsx, data.ts (SAMPLE_PROFILES, normalizeCode, findProfile)
   lib/utils.ts        cn()
 public/models/wowon.glb   3D model
 DESIGN.md                 visual spec (Indonesian)
-contoh halaman *.png      UI mockups for the not-yet-built pages "Buy Boneka" and "Find Your Boneka"
 ```
 
-Only the landing page exists. There is one route (`/`), no API, no data layer, no tests. Content is hardcoded in each component.
+Routes: `/`, `/buy`, `/find`. No API or backend: payment is simulated and profile data is hardcoded sample data in `find/data.ts` (to be replaced by an API in a later module). No tests.
 
 ## Rules
 
+- Navbar links use `next/link`; active state comes from `usePathname`.
 - Do not re-read or grep files listed above to learn their purpose; open one only when editing it.
 - New icons go in `icons.tsx`, new mascots in `mascots.tsx`; do not add image files.
 - Reuse `ChamferBox` and `cn()` rather than writing new bordered containers or class joiners.
