@@ -27,7 +27,7 @@ const BUILDINGS = [
   { x: 1354, w: 86, h: 125 },
 ];
 
-function Skyline() {
+export function Skyline() {
   return (
     <svg
       viewBox="0 0 1440 180"
@@ -114,7 +114,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
           <a
-            href="#buy"
+            href="/buy"
             className="w-full bg-gradient-to-r from-magenta to-royal px-8 py-3.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_24px_rgba(255,42,133,0.45)] transition-all hover:shadow-[0_0_38px_rgba(255,42,133,0.8)] clip-chamfer-sm sm:w-auto"
           >
             Beli Boneka
