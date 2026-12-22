@@ -48,6 +48,14 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Link
+            href="/login"
+            className="hidden items-center gap-2 border border-white/20 bg-white/5 px-4 py-2 font-display text-[11px] font-semibold tracking-[0.16em] text-white transition-all hover:border-cyber/60 hover:text-cyber hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] sm:flex clip-chamfer-sm"
+          >
+            <UserIcon className="h-4 w-4" />
+            LOGIN
+          </Link>
+
+          <Link
             href="/register"
             className="group hidden items-center gap-2 border border-cyber/60 bg-cyber/5 px-4 py-2 font-display text-[11px] font-semibold tracking-[0.16em] text-cyber transition-all hover:bg-cyber/15 hover:shadow-[0_0_20px_rgba(0,240,255,0.45)] sm:flex clip-chamfer-sm"
           >
@@ -100,11 +108,19 @@ export function Navbar() {
               </Link>
             </li>
           ))}
-          <li>
+          <li className="mt-1 flex flex-col gap-2">
+            <Link
+              href="/login"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-center gap-2 border border-white/20 bg-white/5 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-white clip-chamfer-sm"
+            >
+              <UserIcon className="h-4 w-4" />
+              LOGIN
+            </Link>
             <Link
               href="/register"
               onClick={() => setOpen(false)}
-              className="mt-1 flex items-center justify-center gap-2 border border-cyber/60 bg-cyber/5 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-cyber clip-chamfer-sm"
+              className="flex items-center justify-center gap-2 border border-cyber/60 bg-cyber/5 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-cyber clip-chamfer-sm"
             >
               <UserIcon className="h-4 w-4" />
               CREATE ACCOUNT

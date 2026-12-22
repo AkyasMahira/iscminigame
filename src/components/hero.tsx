@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Boyo, Suro } from "@/components/mascots";
 import { ArrowDown, CarIcon, PauseIcon, PlayIcon, UfoIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
@@ -125,6 +126,21 @@ export function Hero() {
           >
             Cari Boneka Disini
           </a>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/login"
+            className="border border-white/20 bg-white/5 px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-all hover:border-cyber/60 hover:text-cyber hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] clip-chamfer-sm"
+          >
+            Login
+          </Link>
+          <Link
+            href="/register"
+            className="border border-gold/60 bg-gold/5 px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-gold transition-all hover:bg-gold/15 hover:shadow-[0_0_20px_rgba(255,209,102,0.35)] clip-chamfer-sm"
+          >
+            Create Account
+          </Link>
         </div>
 
         {/* Mascots */}
