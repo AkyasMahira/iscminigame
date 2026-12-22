@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run dev` — dev server (Turbopack)
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint` — ESLint (flat config, `eslint.config.mjs`)
-- No test runner is configured.
+- `npm test` — Vitest; integration tests require the local wonlandia database and dev seed.
 
 ## Next.js version warning
 
@@ -49,17 +49,26 @@ src/
     model-viewer.tsx  ModelViewer: wraps @google/model-viewer, dynamic-imported in an effect
     navbar.tsx        Navbar (client)
     news-section.tsx  NewsSection (client); uses ModelViewer with /models/wowon.glb
-    auth/             auth-form.tsx (Login + Create Account form, client, no backend yet)
+    auth/             auth-form.tsx (username login + atomic registration), logout-button.tsx
     buy/              buy-boneka.tsx (4-step checkout, client), boneka-box.tsx (CSS 3D box,
                       EDITIONS), shipping-form.tsx (Shipping type, validateShipping)
-    find/             find-boneka.tsx (code search + NFC, client), use-nfc.ts (Web NFC hook),
-                      profile-preview.tsx, data.ts (SAMPLE_PROFILES, normalizeCode, findProfile)
+    find/             find-boneka.tsx (API search + NFC), use-nfc.ts, qr-scanner.tsx,
+                      profile-preview.tsx, data.ts (public DTO types only)
   lib/utils.ts        cn(), formatRupiah(), formatRupiahShort()
+  lib/                db.ts, auth.ts/auth-client.ts, registration.ts (atomic transaction),
+                      codes.ts, roles.ts/session.ts, dashboard.ts, profiles.ts,
+                      rate-limit.ts (atomic DB counter), http.ts
+  proxy.ts            optimistic cookie redirect; server pages revalidate sessions
+prisma/               schema.prisma, migrations/, seed.ts
+tests/                Vitest business rules + local database integration
 public/models/wowon.glb   3D model
 DESIGN.md                 visual spec (Indonesian)
 ```
 
-Routes: `/`, `/buy`, `/find`, `/login`, `/register`. No API or backend: payment is simulated and profile data is hardcoded sample data in `find/data.ts` (to be replaced by an API in a later module). No tests.
+Routes: `/`, `/buy`, `/find`, `/find/[code]`, `/login`, `/register`, `/dashboard`,
+`/dashboard/[section]`, `/admin`. API: `/api/register`, `/api/auth/[...all]`,
+`/api/activation/[code]`, `/api/find/[code]`. PostgreSQL + Prisma and Better Auth.
+Payment remains simulated. Dashboard menus are locked placeholders; no economy yet.
 
 ## Rules
 

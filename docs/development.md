@@ -48,3 +48,51 @@ Tanpa `TRUST_PROXY=true`, request memakai bucket lokal bersama agar header IP
 buatan client tidak dapat melewati batas. Untuk deployment di belakang reverse proxy,
 aktifkan variabel itu hanya bila proxy menimpa `X-Real-IP` dengan IP koneksi asli.
 Jangan mengekspos server origin langsung ketika mode tersebut aktif.
+
+## Order (1.7)
+
+Tabel `Order` sudah dimigrasikan: `userId` opsional, `amount` Decimal,
+`currency` IDR, edisi, snapshot alamat `shipping`, status PENDING/PAID/CANCELLED/EXPIRED,
+`providerRef` unik opsional, `paidAt`, dan timestamps.
+Belum ada API pembuatan/pembayaran order atau gateway. UI Buy hanya simulasi,
+tidak menulis Order, tidak mengirim email, dan tidak menghasilkan kode aktivasi.
+Harga Rp 200.000 yang sudah ada tetap contoh UI, bukan harga transaksi final.
+Kode aktivasi fisik tetap berasal dari kemasan, bukan Order/email.
+
+## Verifikasi dan cara uji manual
+
+```sh
+npx next typegen && npx tsc --noEmit
+npm run lint
+npm run build
+npm test
+# Dengan npm run dev aktif di BETTER_AUTH_URL:
+npx tsx scripts/smoke.ts
+```
+
+Vitest memakai DB lokal dengan data tes berprefix/acak dan membersihkannya.
+Smoke membuat satu kode/akun sementara, menguji alur HTTP asli, lalu membersihkannya.
+Smoke sengaja mencapai rate limit Find Yours: tunggu satu menit sebelum pencarian berikutnya.
+
+1. Guest membuka `/dashboard` → diarahkan ke `/login`.
+2. `/register`: masukkan username baru, email notifikasi, password (huruf+angka,
+   minimal 8 karakter), konfirmasi, dan kode belum dipakai dari daftar seed.
+   Periksa kode → buat akun → login. Dashboard menampilkan kota akun tersebut.
+3. Registrasi akun kedua dengan kode yang sama → ditolak; kode hanya sekali pakai.
+4. Login `demo_player` → dashboard berisi karakter/rumah/kendaraan seed;
+   keenam menu membuka placeholder terkunci. `/admin` tidak memberi akses Player.
+5. Login `admin_dev` → `/admin`. Logout → akses terlindungi kembali meminta login.
+6. Guest mencari `WONL-DEMO-0001` di `/find` atau membuka
+   `/find/WONL-DEMO-0001`: profil DB tanpa email, tombol aksi nonaktif, ajakan login.
+   Kode salah/belum aktif tidak menampilkan profil. Lebih dari 30 request/menit
+   pada bucket IP yang sama → API 429 (halaman permanen menampilkan pesan batas).
+7. NFC: Chrome Android + tag NDEF teks kode atau URL `/find/WONL-...`.
+   QR: browser yang mendukung BarcodeDetector, beri izin kamera, pindai QR berisi
+   kode atau URL profil. Browser tanpa dukungan menampilkan petunjuk input manual.
+   Kamera/NFC memerlukan secure context (HTTPS atau localhost).
+8. `/buy`: checkout bertuliskan simulasi; akhir alur tidak mengklaim pengiriman
+   email atau pembayaran nyata.
+
+Uji perangkat NFC/kamera fisik belum dijalankan dalam sesi otomatis.
+Tidak ada blocker implementasi Tahap 1; integrasi ekonomi/layanan eksternal
+menunggu izin Tahap 2 dan keputusan harga/aturan dari pemilik proyek.

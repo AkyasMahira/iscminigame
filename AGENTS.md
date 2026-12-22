@@ -10,8 +10,9 @@ Repo: `https://github.com/AkyasMahira/iscminigame.git` — nama paket `wonlandia
 
 ## Status saat ini
 
-Prototipe **frontend statis**. Belum ada database, auth, API, session, pembayaran, atau email.
-Semua data masih hardcode di komponen.
+Fondasi **Tahap 1**: PostgreSQL lokal + Prisma, Better Auth username/password,
+aktivasi atomik, profil publik DB, dashboard shell. Checkout masih simulasi;
+berita/leaderboard/partner masih hardcode. Belum ada ekonomi, pembayaran, atau email.
 
 > **Sebelum menulis kode, baca `docs/progress.md`.** Di situ ada state terbaru, langkah berikutnya, dan blocker.
 
@@ -36,7 +37,8 @@ Dokumen perancangan asli (di luar repo): `~/Documents/Wonlandia Dokumen Perancan
 - `npx tsc --noEmit` — typecheck (setelah `next typegen`). Urutan lengkap: `npx next typegen && npx tsc --noEmit`
 - `npm run build` — build produksi; jalankan di akhir tahap
 - `npm install` bisa mengubah `package-lock.json` (npm menghapus flag `"peer": true`); commit terpisah, jangan dicampur ke commit fitur
-- Belum ada test runner.
+- `npm test` — Vitest (termasuk integrasi DB wonlandia lokal; jalankan migrasi dan seed dahulu).
+- `npx prisma generate` / `npx prisma migrate deploy` / `npx prisma db seed` — setup DB lokal.
 
 ## Next.js 16
 

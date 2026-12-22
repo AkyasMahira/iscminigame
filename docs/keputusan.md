@@ -20,7 +20,7 @@ Terakhir diperbarui: 22 Desember 2026
 | 9 | Testing | Vitest untuk aturan bisnis | CONFIRMED | Aktivasi sekali pakai, validasi kode, proteksi role |
 | 10 | Format kode aktivasi | WONL-XXXX-XXXX | CONFIRMED | Huruf kapital A–Z dan digit 0–9; sekali pakai, tercetak dalam kemasan |
 | 11 | Seed development | Admin + kode aktivasi dan profil demo | CONFIRMED | Kredensial dev didokumentasikan; tidak untuk produksi |
-| 12 | Rate limit Find Yours | Sederhana, in-memory atau tabel DB | CONFIRMED | Per IP; juga lindungi validasi kode dan registrasi |
+| 12 | Rate limit Find Yours | Counter atomik tabel PostgreSQL | CONFIRMED | Per IP proxy terpercaya; lokal bucket bersama. Find 30/menit, aktivasi/register 10/menit, auth 20/menit; angka teknis bukan ekonomi |
 | 13 | Lingkup sesi | Tahap 1.1–1.7 saja | CONFIRMED | Berhenti sebelum ekonomi; tanpa integrasi Midtrans/Resend/Storage |
 
 ## Angka ekonomi — BELUM ADA, JANGAN DIKARANG

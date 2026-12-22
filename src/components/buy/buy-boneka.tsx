@@ -15,6 +15,7 @@ import {
 } from "@/components/buy/shipping-form";
 import { cn, formatRupiah } from "@/lib/utils";
 
+// TODO: konfirmasi pemilik produk — harga contoh UI, bukan harga transaksi.
 const PRICE = 200_000;
 
 const STEPS = ["Pilih boneka", "Isi data", "Pembayaran", "Selesai"];
@@ -177,6 +178,7 @@ export function BuyBoneka() {
                 <h2 className="font-display text-lg font-extrabold uppercase tracking-[0.12em] text-white text-glow-soft">
                   Metode pembayaran
                 </h2>
+                <p className="mt-3 text-sm text-mist">Simulasi checkout. Belum ada pembayaran, pesanan tersimpan, atau email yang dikirim.</p>
                 <div className="mt-5 space-y-3" role="radiogroup" aria-label="Metode pembayaran">
                   {PAYMENTS.map((p) => (
                     <button
@@ -213,7 +215,7 @@ export function BuyBoneka() {
                   <p className="mt-1">Kode aktivasi ada di dalam kemasan boneka.</p>
                 </div>
                 <div className="mt-6 flex flex-col gap-3">
-                  <button type="button" onClick={() => go(3)} className={ctaCls}>Bayar {formatRupiah(PRICE)}</button>
+                  <button type="button" onClick={() => go(3)} className={ctaCls}>Simulasikan pembayaran {formatRupiah(PRICE)}</button>
                   <button type="button" onClick={() => go(1)} className={ghostCls}>Ubah alamat</button>
                 </div>
               </ChamferBox>
@@ -222,13 +224,13 @@ export function BuyBoneka() {
 
           {step === 3 && (
             <ChamferBox gradient="from-gold/70 to-magenta/70" glow innerClassName="p-8 text-center sm:p-12">
-              <p className="font-display text-xs tracking-[0.3em] text-cyber">{"// Pesanan diterima"}</p>
+              <p className="font-display text-xs tracking-[0.3em] text-cyber">{"// Simulasi selesai"}</p>
               <h2 className="mt-3 font-display text-2xl font-black uppercase tracking-[0.12em] text-white text-glow sm:text-3xl">
                 Selamat datang di Wonlandia!
               </h2>
               <p className="mx-auto mt-4 max-w-md text-sm text-mist">
-                Kode aktivasi tercetak di dalam kemasan boneka yang dikirim ke {shipping.kota}.
-                Bukti pembayaran dikirim ke <span className="text-white">{shipping.email}</span>.
+                Pada pembelian nyata, kode aktivasi tercetak di dalam kemasan boneka.
+                Email hanya untuk konfirmasi pembayaran/transfer. Simulasi ini tidak membuat pesanan atau mengirim email.
               </p>
               <Link href="/" className={cn(ctaCls, "mt-8 inline-block")}>Kembali ke beranda</Link>
             </ChamferBox>

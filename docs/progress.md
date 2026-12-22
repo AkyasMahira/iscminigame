@@ -2,19 +2,20 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
-Tahap aktif: **Tahap 1 — 1.6 selesai**
+Tahap aktif: **Tahap 1.1–1.7 selesai — berhenti sebelum Tahap 2**
 
 ## Ringkas
 
 Frontend Next.js 16 + React 19 + Tailwind v4 dengan fondasi PostgreSQL 16 lokal + Prisma 6.
-Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjakan. Pembayaran/email belum diimplementasikan.
+Migrasi/seed, auth username, aktivasi atomik, profil DB read-only, rate limit, dashboard pemilik dan shell Admin tersedia.
+Pembayaran/email/ekonomi belum diimplementasikan; Buy tetap simulasi.
 
 ## Sudah selesai
 
 - [x] Landing page: Navbar, Hero, NewsSection, Leaderboard, ContactFooter
 - [x] `/buy`: checkout 4 langkah simulasi + validasi alamat Indonesia
-- [x] `/find`: input kode + Web NFC + preview read-only (data `SAMPLE_PROFILES`)
-- [x] `/login` dan `/register`: form dengan validasi, tanpa backend
+- [x] `/find`: input kode + Web NFC/QR + preview read-only dari DB, profil permanen, rate limit
+- [x] `/login` dan `/register`: Better Auth username/password dan aktivasi atomik Prisma
 - [x] Dokumen: `docs/rencana-implementasi.md`, `docs/keputusan.md`, `AGENTS.md`, `.env.example`
 - [x] **0.6** `npm install` + verifikasi hijau (`lint`, `next typegen`, `tsc --noEmit`, `build`)
 - [x] **0.2** Copy kode aktivasi: `buy-boneka.tsx` (4 titik), `shipping-form.tsx` (2 titik), `auth-form.tsx` (hint) → "kode aktivasi tercetak di dalam kemasan"
@@ -24,16 +25,18 @@ Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjak
 
 ## Sedang dikerjakan
 
-- Tahap 1.7: kesiapan Order dan copy Buy; verifikasi alur akhir.
+- Tidak ada. Tahap 1 selesai; menunggu arahan pemilik proyek.
 
 ## Urutan Tahap 1 (diizinkan pemilik proyek)
 
 1. **1.1 selesai** Setup DB + ORM + migrasi awal (`User`, `Session`, `Boneka`, `Dashboard`, `AssetTemplate`, `Asset`, `Order`, `AuditLog`), tabel pendukung Better Auth dan rate limit; seed dev.
-2. **1.2** Auth nyata: register (username, email, password, kode aktivasi), login username+password, logout, proteksi `/dashboard`
-3. **1.3** Aktivasi boneka sekali pakai (atomik, transaksi DB), scan NFC di halaman register, rate limit
-4. **1.4** Find Yours dinamis: `GET /api/find/[code]`, rate limit per IP, ringkasan karakter/garasi/lemari/kantor/keluarga, scan QR
-5. **1.5** Dashboard `/dashboard` (Server Component) + 6 tombol menu
-6. **1.6–1.7** `/find/[code]` permanen; `Order` disiapkan untuk gateway
+2. **1.2 selesai** Auth nyata: register (username, email, password, kode aktivasi), login username+password, logout, proteksi `/dashboard`
+3. **1.3 selesai** Aktivasi boneka sekali pakai (atomik, transaksi DB), scan NFC di halaman register, rate limit
+4. **1.4 selesai** Find Yours dinamis: `GET /api/find/[code]`, rate limit per IP, ringkasan karakter/garasi/lemari/kantor/keluarga, scan QR
+5. **1.5 selesai** Dashboard `/dashboard` (Server Component) + 6 tombol menu
+6. **1.6–1.7 selesai** `/find/[code]` permanen; `Order` disiapkan untuk gateway, Buy ditandai simulasi
+
+Berikutnya: uji manual perangkat NFC/QR dan review pemilik proyek. Jangan mulai Tahap 2 tanpa arahan.
 
 Detail lengkap: `docs/rencana-implementasi.md` §5.
 
@@ -41,7 +44,7 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 
 - **Angka ekonomi belum ada** (fee cerai, syarat WD) — lihat `docs/keputusan.md`, jangan dikarang. (Tahap 3)
 - DB dan secret auth tersedia. Layanan pembayaran/email/storage di luar lingkup Tahap 1.
-- Tidak ada blocker aktif Tahap 1; berhenti setelah 1.7.
+- Tidak ada blocker implementasi Tahap 1. NFC/QR perangkat fisik belum diuji; fallback manual tersedia.
 
 ## Verifikasi terakhir
 
@@ -51,7 +54,9 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 | `npm run lint` | ✅ exit 0, tanpa error |
 | `npx next typegen` | ✅ menghasilkan `.next/types` (`.next/` gitignored) |
 | `npx tsc --noEmit` | ✅ exit 0 **setelah** `next typegen`. Tanpa typegen gagal: tipe global `LayoutProps<"/">` belum ada |
-| `npm run build` | ✅ exit 0; 8 halaman statis (`/`, `/buy`, `/find`, `/login`, `/register` + not-found) |
+| `npm run build` | ✅ exit 0; route publik, auth API, dashboard/Admin, profil dinamis terkompilasi |
+| `npm test` | ✅ 8 tes pada 3 file; termasuk transaksi serentak PostgreSQL dan proteksi role |
+| `npx tsx scripts/smoke.ts` | ✅ HTTP nyata register/reuse, login/sesi/logout, role, dashboard, profil, Origin, 429 |
 
 ## Log sesi
 
@@ -146,3 +151,12 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Loading, error, dan not-found berbahasa Indonesia. Navbar route dinamis dibungkus Suspense.
 - Lint menemukan anchor lama Hero ke `/find`; CTA internal diperbaiki menjadi Next Link.
 - Verifikasi akhir: typegen + typecheck, lint, build, 8 tes lulus. Smoke HTTP profil publik/API 200, kode tersedia 200, guest dashboard redirect 307 ke login.
+
+### Tahap 1.7 — Order, copy Buy, handoff
+
+- Order telah dimigrasikan pada 1.1; kontrak field/status dan batasan gateway dicatat di `docs/development.md`.
+- Buy kini eksplisit simulasi; tidak mengklaim pesanan/email nyata. Kode aktivasi selalu dari kemasan; harga contoh lama tidak diubah.
+- README, AGENTS, CLAUDE, env example, keputusan, dan panduan development diselaraskan dengan implementasi.
+- Verifikasi akhir: typegen + typecheck, lint tanpa warning, build, 8 tes Vitest, smoke HTTP end-to-end lulus.
+- Commit implementasi: `f4db98a` keputusan, `f68f486` 1.1, `b2b177c` 1.2, `71881a2` 1.3, `cf19053` 1.4, `ff213f6` 1.5, `a1b54c8` 1.6; commit 1.7 memuat entri ini.
+- Berhenti di akhir 1.7. Tidak ada merge main, integrasi Midtrans/Resend/Storage, atau implementasi ekonomi.
