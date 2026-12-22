@@ -18,5 +18,9 @@ export async function rateLimit(headers: Headers, scope: string, max = 30) {
       "expiresAt" = CASE WHEN "RateLimit"."expiresAt" <= NOW() THEN NOW() + INTERVAL '1 minute' ELSE "RateLimit"."expiresAt" END
     RETURNING "count"
   `;
+  // Window baru dimulai: bersihkan baris yang sudah kedaluwarsa agar tabel tidak menumpuk.
+  if (rows[0].count === 1) {
+    await db.$executeRaw`DELETE FROM "RateLimit" WHERE "expiresAt" < NOW() - INTERVAL '1 minute'`;
+  }
   if (rows[0].count > max) throw new HttpError(429, "Terlalu banyak percobaan. Tunggu satu menit.");
 }

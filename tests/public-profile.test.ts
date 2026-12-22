@@ -14,6 +14,25 @@ test("DTO publik tidak membawa email, password, session, atau role", async () =>
   expect(await findPublicProfile("WONL-TEST-0001")).toBeNull();
 });
 
+test("rate limit membersihkan baris kedaluwarsa saat window baru dimulai", async () => {
+  const headers = new Headers();
+  const scope = `test-clean-${Date.now()}`;
+  const expiredKey = `${scope}:expired`;
+  const activeKey = `${scope}:active`;
+  await db.$executeRaw`
+    INSERT INTO "RateLimit" ("key", "count", "expiresAt") VALUES
+      (${expiredKey}, 1, NOW() - INTERVAL '2 minutes'),
+      (${activeKey}, 1, NOW() + INTERVAL '1 minute')
+  `;
+  try {
+    await rateLimit(headers, `${scope}:fresh`, 2);
+    expect(await db.rateLimit.findUnique({ where: { key: expiredKey } })).toBeNull();
+    expect(await db.rateLimit.findUnique({ where: { key: activeKey } })).not.toBeNull();
+  } finally {
+    await db.rateLimit.deleteMany({ where: { key: { startsWith: scope } } });
+  }
+});
+
 test("rate limit atomik membatasi request serentak dan tidak percaya IP client", async () => {
   const headers = new Headers({ "x-real-ip": "198.51.100.1", "x-forwarded-for": "198.51.100.2" });
   expect(clientIp(headers)).toBe("local");
