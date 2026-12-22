@@ -1,8 +1,8 @@
 # Status Proyek — Wonlandia
 
 Diperbarui: 22 Desember 2026
-Branch kerja: `docs/handoff-protocol` (dibuat dari `e0727dd`; isinya sama dengan `main`)
-Tahap aktif: **Tahap 0 — belum dimulai**
+Branch kerja: `docs/handoff-protocol`
+Tahap aktif: **Tahap 0** — 0.6 selesai; 0.2–0.5 belum
 
 ## Ringkas
 
@@ -15,39 +15,41 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 - [x] `/buy`: checkout 4 langkah simulasi + validasi alamat Indonesia
 - [x] `/find`: input kode + Web NFC + preview read-only (data `SAMPLE_PROFILES`)
 - [x] `/login` dan `/register`: form dengan validasi, tanpa backend
-- [x] Dokumen: `docs/rencana-implementasi.md`, `docs/keputusan.md`, `AGENTS.md`
+- [x] Dokumen: `docs/rencana-implementasi.md`, `docs/keputusan.md`, `AGENTS.md`, `.env.example`
+- [x] **0.6** `npm install` + verifikasi hijau (`lint`, `next typegen`, `tsc --noEmit`); `node_modules` sudah ada
 
 ## Sedang dikerjakan
 
 - (kosong)
 
-## Berikutnya (urut, dari Tahap 0)
+## Berikutnya (urut, sisa Tahap 0)
 
 1. **0.2** Perbaiki copy "kode dikirim ke email" → "kode aktivasi tercetak di dalam kemasan"
    - `src/components/buy/buy-boneka.tsx` (4 tempat)
    - `src/components/buy/shipping-form.tsx` (label + pesan validasi email)
    - `src/components/auth/auth-form.tsx` (hint "kartu/email")
 2. **0.3** Tambah tombol Login di Navbar (desktop + mobile) dan di Hero
-3. **0.4** Seragamkan mata uang ke Rupiah (`leaderboard.tsx`, `profile-preview.tsx`, `DESIGN.md`)
-4. **0.5** Rapikan `CLAUDE.md` (file map), tulis ulang `README.md`, rename `package.json` → `wonlandia`
-5. **0.6** `npm install`, lalu `npm run lint` + `npx tsc --noEmit` harus hijau
-6. Lanjut Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell)
-
-Detail lengkap: `docs/rencana-implementasi.md` §5.
+3. **0.4** Seragamkan mata uang ke Rupiah (`leaderboard.tsx`, `profile-preview.tsx`, `buy-boneka.tsx`, `DESIGN.md`); format leaderboard disepakati ringkas: `Rp 8,8 M`
+4. **0.5** Tulis ulang `README.md`, rename `package.json` → `wonlandia` (file map `CLAUDE.md` sudah beres)
+5. `npm run build` sebagai verifikasi akhir tahap
+6. **Berhenti di Tahap 0** (keputusan pemilik proyek: Tahap 1 ditunda)
+7. Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell) — lihat `docs/rencana-implementasi.md` §5
 
 ## Blocker
 
-- **Angka ekonomi belum ada** (fee cerai, syarat WD) — lihat `docs/keputusan.md`, jangan dikarang.
-- **Kredensial belum ada** (DB, auth secret, Resend, Midtrans, storage) — memblokir Tahap 1.2 ke atas.
-- **`node_modules` belum ter-install** — lint & typecheck belum bisa dijalankan.
+- **Angka ekonomi belum ada** (fee cerai, syarat WD) — lihat `docs/keputusan.md`, jangan dikarang. (Tahap 3)
+- **Kredensial layanan belum ada** (DB, auth secret, Resend, Midtrans, storage). Tahap 1.1 bisa mulai dengan Postgres lokal + secret buatan sendiri; Midtrans/Resend baru perlu di Tahap 1.2+/2.
+- **Tahap 1 ditunda** oleh pemilik proyek.
 
 ## Verifikasi terakhir
 
 | Perintah | Hasil |
 | --- | --- |
-| `npm install` | belum dijalankan |
-| `npm run lint` | belum dijalankan |
-| `npx tsc --noEmit` | belum dijalankan |
+| `npm install` | ✅ `node_modules` ada. Mengubah `package-lock.json` (12 baris `"peer": true` dihapus npm) → commit `9e6663a` |
+| `npm run lint` | ✅ exit 0, tanpa error |
+| `npx next typegen` | ✅ menghasilkan `.next/types` (`.next/` gitignored) |
+| `npx tsc --noEmit` | ✅ exit 0 **setelah** `next typegen`. Tanpa typegen gagal: tipe global `LayoutProps<"/">` belum ada |
+| `npm run build` | belum dijalankan |
 
 ## Log sesi
 
@@ -57,4 +59,10 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - `CLAUDE.md` dijadikan peta file + styling, aturan dipindah ke `AGENTS.md`.
 - Repo keluar dari detached HEAD ke branch `docs/handoff-protocol`.
 - Belum ada perubahan kode aplikasi.
-- Commit: `2af3d5e` (env example), `c169269` (AGENTS.md + docs).
+- Commit: `2af3d5e` (env example), `c169269` (AGENTS.md + docs), `a23a996` (hash progress).
+
+### 22 Des 2026 — cold-start test (model setelah switch)
+
+- `npm install`, `npx next typegen`, `npm run lint` + `npx tsc --noEmit` hijau.
+- Temuan: `tsc` butuh `next typegen` dulu di checkout bersih; `package-lock.json` berubah setelah `npm install`.
+- Loop ditutup: commit `9e6663a` (lockfile), commit `docs: record cold-start verification and typegen requirement` (`docs/progress.md` + `AGENTS.md`).

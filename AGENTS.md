@@ -32,7 +32,10 @@ Dokumen perancangan asli (di luar repo): `~/Documents/Wonlandia Dokumen Perancan
 - `npm run dev` — dev server (Turbopack)
 - `npm run build` / `npm start` — build produksi / serve
 - `npm run lint` — ESLint (flat config)
-- `npx tsc --noEmit` — typecheck
+- `npx next typegen` — generate tipe Next ke `.next/` (gitignored). **Wajib dijalankan sebelum `tsc` di checkout bersih**; tanpa ini typecheck gagal karena tipe global `LayoutProps<"/">` belum ada.
+- `npx tsc --noEmit` — typecheck (setelah `next typegen`). Urutan lengkap: `npx next typegen && npx tsc --noEmit`
+- `npm run build` — build produksi; jalankan di akhir tahap
+- `npm install` bisa mengubah `package-lock.json` (npm menghapus flag `"peer": true`); commit terpisah, jangan dicampur ke commit fitur
 - Belum ada test runner.
 
 ## Next.js 16
@@ -67,7 +70,7 @@ Model bisa berganti kapan saja, jadi state tidak boleh hanya hidup di percakapan
 
 **Awal sesi:**
 1. Baca `docs/progress.md` → `docs/keputusan.md`.
-2. Jalankan `npm run lint` dan `npx tsc --noEmit` (setelah `npm install`).
+2. Jalankan `npx next typegen && npx tsc --noEmit` dan `npm run lint`.
 3. Ringkas 3 baris: di mana kita, apa berikutnya, apa yang memblokir. Kalau ringkasanmu salah, berhenti dan cek ulang dokumen.
 
 **Selama bekerja:**
