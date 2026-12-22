@@ -23,7 +23,7 @@ WONLANDIA: a single-page, Indonesian-language landing site (mascots Suro & Boyo)
 - `src/app/page.tsx` stacks the sections: `Navbar`, `Hero`, `NewsSection`, `Leaderboard`, `ContactFooter`. All sections live in `src/components/`. `hero`, `leaderboard`, `navbar` and `news-section` are client components (`"use client"`).
 - `src/components/icons.tsx` and `mascots.tsx` hold inline SVG icons and mascot art. There are no image assets.
 - `ChamferBox` is the shared bordered, angled-corner container. It uses a 1px gradient border built from a padded outer wrapper and an inner panel, both with the `clip-chamfer` utility.
-- `src/lib/utils.ts` has `cn()`, a minimal class joiner. It is not `clsx` or `tailwind-merge`, so it does not resolve conflicting Tailwind classes.
+- `src/lib/utils.ts` has `cn()`, a minimal class joiner, plus `formatRupiah()` and `formatRupiahShort()` for full and compact Rupiah amounts. `cn()` is not `clsx` or `tailwind-merge`, so it does not resolve conflicting Tailwind classes.
 - Path alias: `@/*` → `src/*`.
 
 ## File map (read this instead of grepping)
@@ -54,7 +54,7 @@ src/
                       EDITIONS), shipping-form.tsx (Shipping type, validateShipping)
     find/             find-boneka.tsx (code search + NFC, client), use-nfc.ts (Web NFC hook),
                       profile-preview.tsx, data.ts (SAMPLE_PROFILES, normalizeCode, findProfile)
-  lib/utils.ts        cn()
+  lib/utils.ts        cn(), formatRupiah(), formatRupiahShort()
 public/models/wowon.glb   3D model
 DESIGN.md                 visual spec (Indonesian)
 ```

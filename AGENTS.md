@@ -6,7 +6,7 @@ Panduan kerja untuk agen AI di repo ini. **File ini sumber kebenaran aturan proy
 ## Produk
 
 Wonlandia: situs + game web berbahasa Indonesia (maskot Suro & Boyo, gaya synthwave gelap).
-Repo: `https://github.com/AkyasMahira/iscminigame.git` — nama paket masih `iscminigame`, nama produk **Wonlandia**.
+Repo: `https://github.com/AkyasMahira/iscminigame.git` — nama paket `wonlandia`, nama produk **Wonlandia**.
 
 ## Status saat ini
 

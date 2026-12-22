@@ -42,6 +42,7 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - **Angka ekonomi belum ada** (fee cerai, syarat WD) — lihat `docs/keputusan.md`, jangan dikarang. (Tahap 3)
 - **Kredensial layanan belum ada** (DB, auth secret, Resend, Midtrans, storage). Tahap 1.1 bisa mulai dengan Postgres lokal + secret buatan sendiri; Midtrans/Resend baru perlu di Tahap 1.2+/2.
 - **Tahap 1 ditunda** oleh pemilik proyek.
+- **Stack DB/ORM dan ketersediaan Postgres lokal menunggu keputusan pemilik proyek**; jangan mulai Tahap 1 sebelum keputusan tersebut.
 
 ## Verifikasi terakhir
 
@@ -93,3 +94,11 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅, `npm run build` ✅.
 - Commit: `docs: rewrite README for Wonlandia`, `chore: rename package to wonlandia`.
 - **Tahap 0 selesai. Berhenti di sini sesuai keputusan pemilik proyek.**
+
+### 22 Des 2026 — verifikasi independen Tahap 0
+
+- Riwayat `a23a996..a4076fc` sesuai: 8 commit, terakhir `a4076fc`; working tree bersih sebelum verifikasi.
+- `npx next typegen && npx tsc --noEmit`, `npm run lint`, dan `npm run build` semuanya exit 0.
+- Review diff: tidak ada klaim kode aktivasi dikirim lewat email; Login tersedia di navbar desktop, menu mobile, dan hero; nominal UI memakai Rupiah dengan leaderboard `Rp 8,8 M`; `DESIGN.md` selaras; README berbahasa Indonesia dan nama paket `wonlandia`.
+- Koreksi dokumentasi: nama paket lama di `AGENTS.md` dan helper Rupiah yang belum tercatat di peta `CLAUDE.md`.
+- Gap prototipe yang tetap ditunda ke Tahap 1.2: form login masih memakai email, belum username + password sesuai keputusan target. Tidak ada implementasi DB/auth pada sesi ini.
