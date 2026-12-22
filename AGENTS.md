@@ -1,0 +1,86 @@
+# AGENTS.md — Wonlandia
+
+Panduan kerja untuk agen AI di repo ini. **File ini sumber kebenaran aturan proyek.**
+`CLAUDE.md` hanya memuat peta file dan catatan styling; `DESIGN.md` memuat spesifikasi visual.
+
+## Produk
+
+Wonlandia: situs + game web berbahasa Indonesia (maskot Suro & Boyo, gaya synthwave gelap).
+Repo: `https://github.com/AkyasMahira/iscminigame.git` — nama paket masih `iscminigame`, nama produk **Wonlandia**.
+
+## Status saat ini
+
+Prototipe **frontend statis**. Belum ada database, auth, API, session, pembayaran, atau email.
+Semua data masih hardcode di komponen.
+
+> **Sebelum menulis kode, baca `docs/progress.md`.** Di situ ada state terbaru, langkah berikutnya, dan blocker.
+
+## Dokumen
+
+| File | Isi |
+| --- | --- |
+| `docs/rencana-implementasi.md` | Gap analysis, arsitektur target, Tahap 0–4, kriteria selesai |
+| `docs/progress.md` | State berjalan: selesai / berikutnya / blocker / hasil verifikasi |
+| `docs/keputusan.md` | Keputusan produk + status (`OPEN` / `DEFAULT` / `CONFIRMED`) |
+| `DESIGN.md` | Palet, tipografi, layout (visual) |
+| `CLAUDE.md` | Peta file, arsitektur, catatan styling |
+
+Dokumen perancangan asli (di luar repo): `~/Documents/Wonlandia Dokumen Perancangan Web App (Draft 1).md`.
+
+## Perintah
+
+- `npm run dev` — dev server (Turbopack)
+- `npm run build` / `npm start` — build produksi / serve
+- `npm run lint` — ESLint (flat config)
+- `npx tsc --noEmit` — typecheck
+- Belum ada test runner.
+
+## Next.js 16
+
+Versi ini punya breaking changes dibanding Next 13–15. Baca panduan di `node_modules/next/dist/docs/` sebelum menulis kode Next-specific.
+`next.config.ts` mengaktifkan `cacheComponents` dan `partialPrefetching`; root layout memakai tipe global `LayoutProps<"/">`.
+
+## Aturan wajib
+
+1. **Kode aktivasi tidak pernah dikirim lewat email.** Kode tercetak di dalam kemasan boneka. Email hanya untuk konfirmasi pembayaran/transfer.
+2. **Login = username + password.** Email hanya untuk notifikasi.
+3. **Aktivasi sekali pakai dan atomik.** Satu boneka = satu akun. Register dimulai dari kode/NFC yang valid dan belum diaktifkan.
+4. **Find Yours read-only untuk publik**, wajib rate limit per IP; tombol aksi nonaktif + ajakan login.
+5. **Role ditegakkan di server**, bukan hanya UI: Guest / Player / Admin / Master Admin.
+6. **Semua keputusan sensitif masuk audit log** (WD, cerai, perubahan aturan).
+7. **UI copy bahasa Indonesia**, `<html lang="id">`.
+8. **Jangan tambah file gambar.** Ikon ke `src/components/icons.tsx`, maskot ke `src/components/mascots.tsx` (SVG inline).
+9. **Pakai token `@theme`** di `src/app/globals.css`. Jangan menambah raw hex baru.
+10. **Reuse `ChamferBox`** untuk kontainer bertepi dan **`cn()`** untuk penggabung class. `cn()` bukan `tailwind-merge`.
+11. **Navbar pakai `next/link`**; active state dari `usePathname`.
+12. **Jangan commit secret.** Kredensial di `.env.local` (gitignored); daftar variabel di `.env.example`.
+
+## Angka ekonomi
+
+Fee cerai, syarat WD (masa tunggu, minimum, batas harian, biaya), dan harga aset **belum ditetapkan**.
+Jangan mengarang angka. Kalau butuh, taruh konstanta di satu file konfigurasi dengan komentar
+`// TODO: konfirmasi pemilik produk` dan catat di `docs/keputusan.md`.
+
+## Alur kerja (handoff antar model/agen)
+
+Model bisa berganti kapan saja, jadi state tidak boleh hanya hidup di percakapan.
+
+**Awal sesi:**
+1. Baca `docs/progress.md` → `docs/keputusan.md`.
+2. Jalankan `npm run lint` dan `npx tsc --noEmit` (setelah `npm install`).
+3. Ringkas 3 baris: di mana kita, apa berikutnya, apa yang memblokir. Kalau ringkasanmu salah, berhenti dan cek ulang dokumen.
+
+**Selama bekerja:**
+- Satu butir pekerjaan = satu commit kecil (conventional commit).
+- Jangan biarkan repo dalam keadaan setengah jadi tanpa catatan.
+
+**Akhir sesi:**
+1. Update `docs/progress.md`: selesai, berikutnya, blocker, hasil verifikasi.
+2. Commit + push.
+
+## Jangan
+
+- Melompat ke fitur ekonomi sebelum fondasi data + auth + role ada.
+- Memperluas data hardcode (`SAMPLE_PROFILES`, `PLAYERS`, `NEWS`, `PARTNERS`) — semuanya akan diganti API/DB.
+- Menganggap tombol `href="#"` sebagai fitur selesai.
+- Menempel percakapan panjang sebagai konteks; tunjuk file, bukan ringkasan lisan.

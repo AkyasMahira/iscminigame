@@ -2,6 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **Aturan kerja, perintah, dan alur handoff ada di `AGENTS.md` (sumber kebenaran).**
+> File ini hanya memuat peta file, arsitektur, dan catatan styling. Jangan menaruh aturan baru di sini.
+
 ## Commands
 
 - `npm run dev` — dev server (Turbopack)
@@ -11,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Next.js version warning
 
-`AGENTS.md` states this Next.js (16.x) has breaking changes versus common knowledge. Read the relevant guide in `node_modules/next/dist/docs/` before writing Next-specific code. `next.config.ts` enables `cacheComponents` and `partialPrefetching`, and the root layout uses the global `LayoutProps<"/">` type.
+Next.js 16.x has breaking changes versus common knowledge (noted in `AGENTS.md`). Read the relevant guide in `node_modules/next/dist/docs/` before writing Next-specific code. `next.config.ts` enables `cacheComponents` and `partialPrefetching`, and the root layout uses the global `LayoutProps<"/">` type.
 
 ## Architecture
 
@@ -32,6 +35,8 @@ src/
     page.tsx          Navbar → <main> Hero, NewsSection, Leaderboard, ContactFooter
     buy/page.tsx      /buy route shell → components/buy/buy-boneka
     find/page.tsx     /find route shell → components/find/find-boneka
+    login/page.tsx    /login route shell → components/auth/auth-form (mode login)
+    register/page.tsx /register route shell → components/auth/auth-form (mode register)
     globals.css       @theme tokens, keyframes, utilities (see Styling)
   components/
     chamfer-box.tsx   ChamferBox (angled-corner bordered container)
@@ -44,6 +49,7 @@ src/
     model-viewer.tsx  ModelViewer: wraps @google/model-viewer, dynamic-imported in an effect
     navbar.tsx        Navbar (client)
     news-section.tsx  NewsSection (client); uses ModelViewer with /models/wowon.glb
+    auth/             auth-form.tsx (Login + Create Account form, client, no backend yet)
     buy/              buy-boneka.tsx (4-step checkout, client), boneka-box.tsx (CSS 3D box,
                       EDITIONS), shipping-form.tsx (Shipping type, validateShipping)
     find/             find-boneka.tsx (code search + NFC, client), use-nfc.ts (Web NFC hook),
@@ -53,17 +59,14 @@ public/models/wowon.glb   3D model
 DESIGN.md                 visual spec (Indonesian)
 ```
 
-Routes: `/`, `/buy`, `/find`. No API or backend: payment is simulated and profile data is hardcoded sample data in `find/data.ts` (to be replaced by an API in a later module). No tests.
+Routes: `/`, `/buy`, `/find`, `/login`, `/register`. No API or backend: payment is simulated and profile data is hardcoded sample data in `find/data.ts` (to be replaced by an API in a later module). No tests.
 
 ## Rules
 
-- Navbar links use `next/link`; active state comes from `usePathname`.
+Aturan wajib, larangan, dan alur kerja ada di **`AGENTS.md`**. Catatan khusus file ini:
+
 - Do not re-read or grep files listed above to learn their purpose; open one only when editing it.
-- New icons go in `icons.tsx`, new mascots in `mascots.tsx`; do not add image files.
-- Reuse `ChamferBox` and `cn()` rather than writing new bordered containers or class joiners.
-- UI copy is Indonesian. Keep `lang="id"`.
 - `graphify-out/` is gitignored; `graphify-out/GRAPH_REPORT.md` can answer structure questions.
-- Verify with `npm run lint` and `npx tsc --noEmit`.
 
 ## Styling
 
