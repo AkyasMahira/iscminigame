@@ -35,7 +35,7 @@ export function validateShipping(s: Shipping): ShippingErrors {
   if (!/^(\+62|62|0)8\d{7,12}$/.test(s.telepon.replace(/[\s-]/g, "")))
     e.telepon = "Gunakan nomor HP Indonesia, mis. 08123456789.";
   if (!/^\S+@\S+\.\S+$/.test(s.email.trim()))
-    e.email = "Email tidak valid. Kode boneka dikirim ke sini.";
+    e.email = "Email tidak valid.";
   if (!s.provinsi.trim()) e.provinsi = "Provinsi wajib diisi.";
   if (!s.kota.trim()) e.kota = "Kota/kabupaten wajib diisi.";
   if (!s.kecamatan.trim()) e.kecamatan = "Kecamatan wajib diisi.";
@@ -92,7 +92,7 @@ export function ShippingForm({
       <Field label="No. HP / WhatsApp" error={errors.telepon}>
         <input className={inputCls} value={value.telepon} onChange={set("telepon")} autoComplete="tel" inputMode="tel" placeholder="08123456789" />
       </Field>
-      <Field label="Email (tujuan kode boneka)" error={errors.email} className="sm:col-span-2">
+      <Field label="Email (konfirmasi pembayaran)" error={errors.email} className="sm:col-span-2">
         <input className={inputCls} type="email" value={value.email} onChange={set("email")} autoComplete="email" placeholder="kamu@email.com" />
       </Field>
       <Field label="Provinsi" error={errors.provinsi}>

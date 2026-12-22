@@ -190,7 +190,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                     id="kode"
                     label="Kode boneka"
                     error={errors.kode}
-                    hint="Ada di kartu/email pembelianmu. Belum punya? Beli dulu."
+                    hint="Ada di dalam kemasan boneka. Belum punya? Beli dulu."
                   >
                     <input
                       {...props("kode", "kode")}

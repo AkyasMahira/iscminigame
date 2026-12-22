@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `docs/handoff-protocol`
-Tahap aktif: **Tahap 0** — 0.6 selesai; 0.2–0.5 belum
+Tahap aktif: **Tahap 0** — 0.6, 0.2 selesai; 0.3–0.5 belum
 
 ## Ringkas
 
@@ -17,6 +17,7 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 - [x] `/login` dan `/register`: form dengan validasi, tanpa backend
 - [x] Dokumen: `docs/rencana-implementasi.md`, `docs/keputusan.md`, `AGENTS.md`, `.env.example`
 - [x] **0.6** `npm install` + verifikasi hijau (`lint`, `next typegen`, `tsc --noEmit`); `node_modules` sudah ada
+- [x] **0.2** Copy kode aktivasi: `buy-boneka.tsx` (4 titik), `shipping-form.tsx` (2 titik), `auth-form.tsx` (hint) → "kode aktivasi tercetak di dalam kemasan"
 
 ## Sedang dikerjakan
 
@@ -24,16 +25,12 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 
 ## Berikutnya (urut, sisa Tahap 0)
 
-1. **0.2** Perbaiki copy "kode dikirim ke email" → "kode aktivasi tercetak di dalam kemasan"
-   - `src/components/buy/buy-boneka.tsx` (4 tempat)
-   - `src/components/buy/shipping-form.tsx` (label + pesan validasi email)
-   - `src/components/auth/auth-form.tsx` (hint "kartu/email")
-2. **0.3** Tambah tombol Login di Navbar (desktop + mobile) dan di Hero
-3. **0.4** Seragamkan mata uang ke Rupiah (`leaderboard.tsx`, `profile-preview.tsx`, `buy-boneka.tsx`, `DESIGN.md`); format leaderboard disepakati ringkas: `Rp 8,8 M`
-4. **0.5** Tulis ulang `README.md`, rename `package.json` → `wonlandia` (file map `CLAUDE.md` sudah beres)
-5. `npm run build` sebagai verifikasi akhir tahap
-6. **Berhenti di Tahap 0** (keputusan pemilik proyek: Tahap 1 ditunda)
-7. Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell) — lihat `docs/rencana-implementasi.md` §5
+1. **0.3** Tambah tombol Login di Navbar (desktop + mobile) dan di Hero
+2. **0.4** Seragamkan mata uang ke Rupiah (`leaderboard.tsx`, `profile-preview.tsx`, `buy-boneka.tsx`, `DESIGN.md`); format leaderboard disepakati ringkas: `Rp 8,8 M`
+3. **0.5** Tulis ulang `README.md`, rename `package.json` → `wonlandia` (file map `CLAUDE.md` sudah beres)
+4. `npm run build` sebagai verifikasi akhir tahap
+5. **Berhenti di Tahap 0** (keputusan pemilik proyek: Tahap 1 ditunda)
+6. Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell) — lihat `docs/rencana-implementasi.md` §5
 
 ## Blocker
 
@@ -65,4 +62,10 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 
 - `npm install`, `npx next typegen`, `npm run lint` + `npx tsc --noEmit` hijau.
 - Temuan: `tsc` butuh `next typegen` dulu di checkout bersih; `package-lock.json` berubah setelah `npm install`.
-- Loop ditutup: commit `9e6663a` (lockfile), commit `docs: record cold-start verification and typegen requirement` (`docs/progress.md` + `AGENTS.md`).
+- Loop ditutup: commit `9e6663a` (lockfile), commit `232e1a9` (`docs/progress.md` + `AGENTS.md`).
+
+### 22 Des 2026 — Tahap 0.2
+
+- Copy kode aktivasi diperbaiki di 3 file; tidak ada lagi klaim "kode dikirim ke email".
+- Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅.
+- Commit: `fix: state activation code is printed in packaging, not emailed`.

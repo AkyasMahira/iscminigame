@@ -132,7 +132,7 @@ export function BuyBoneka() {
                 </h2>
                 <ul className="mt-5 space-y-3 text-sm text-mist">
                   {[
-                    "Kode boneka dikirim ke emailmu setelah pembayaran.",
+                    "Kode aktivasi tercetak di dalam kemasan boneka.",
                     "Dandani boneka dengan pakaian dan aksesori.",
                     "Temanmu bisa menemukan bonekamu lewat Find Your Boneka.",
                     "Boneka fisik dikirim ke alamat yang kamu isi di langkah berikutnya.",
@@ -158,7 +158,7 @@ export function BuyBoneka() {
                 Alamat pengiriman
               </h2>
               <p className="mb-6 mt-2 text-sm text-mist">
-                Pastikan alamat benar agar boneka sampai dengan aman. Kode boneka digital dikirim ke email.
+                Pastikan alamat benar agar boneka sampai dengan aman. Kode aktivasi tercetak di dalam kemasan boneka.
               </p>
               <ShippingForm
                 value={shipping}
@@ -211,7 +211,7 @@ export function BuyBoneka() {
                 <div className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-mist">
                   <p className="font-semibold text-white">{shipping.nama} · {shipping.telepon}</p>
                   <p>{shipping.alamat}, {shipping.kecamatan}, {shipping.kota}, {shipping.provinsi} {shipping.kodePos}</p>
-                  <p className="mt-1">Kode dikirim ke {shipping.email}</p>
+                  <p className="mt-1">Kode aktivasi ada di dalam kemasan boneka.</p>
                 </div>
                 <div className="mt-6 flex flex-col gap-3">
                   <button type="button" onClick={() => go(3)} className={ctaCls}>Bayar {rupiah(PRICE)}</button>
@@ -228,8 +228,8 @@ export function BuyBoneka() {
                 Selamat datang di Wonlandia!
               </h2>
               <p className="mx-auto mt-4 max-w-md text-sm text-mist">
-                Kode boneka akan dikirim ke <span className="text-white">{shipping.email}</span> setelah pembayaran terkonfirmasi.
-                Boneka fisik dikirim ke {shipping.kota}.
+                Kode aktivasi tercetak di dalam kemasan boneka yang dikirim ke {shipping.kota}.
+                Bukti pembayaran dikirim ke <span className="text-white">{shipping.email}</span>.
               </p>
               <Link href="/" className={cn(ctaCls, "mt-8 inline-block")}>Kembali ke beranda</Link>
             </ChamferBox>
