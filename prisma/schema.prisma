@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PLAYER
+  ADMIN
+  MASTER_ADMIN
+}
+
+enum AssetKind {
+  mobil
+  rumah
+  pakaian
+  aksesori
+  kantor
+}
+
+enum Rarity {
+  Common
+  Rare
+  Epic
+  Legendary
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+  EXPIRED
+}
+
+model User {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  emailVerified   Boolean   @default(false)
+  image           String?
+  username        String    @unique
+  displayUsername String?
+  role            Role      @default(PLAYER)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  sessions        Session[]
+  accounts        Account[]
+  boneka          Boneka?
+  dashboard       Dashboard?
+  orders          Order[]
+  auditLogs       AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([identifier])
+}
+
+model Boneka {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  edition     String
+  ownerId     String?   @unique
+  owner       User?     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  activatedAt DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model Dashboard {
+  id        String   @id @default(cuid())
+  ownerId   String   @unique
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  city      String
+  level     Int      @default(1)
+  family    String   @default("Belum ada keluarga")
+  assets    Asset[]
+  createdAt DateTime @default(now())
+}
+
+model AssetTemplate {
+  id     String    @id @default(cuid())
+  name   String
+  kind   AssetKind
+  rarity Rarity    @default(Common)
+  // TODO: konfirmasi pemilik produk; null berarti valuasi belum ditetapkan.
+  value  Decimal?  @db.Decimal(18, 2)
+  assets Asset[]
+}
+
+model Asset {
+  id          String        @id @default(cuid())
+  dashboardId String
+  dashboard   Dashboard     @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+  templateId  String
+  template    AssetTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  createdAt   DateTime      @default(now())
+  @@index([dashboardId])
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  userId      String?
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status      OrderStatus @default(PENDING)
+  amount      Decimal     @db.Decimal(18, 2)
+  currency    String      @default("IDR")
+  edition     String
+  shipping    Json
+  providerRef String?     @unique
+  paidAt      DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  targetId  String?
+  detail    Json?
+  createdAt DateTime @default(now())
+  @@index([actorId, createdAt])
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+  @@index([expiresAt])
+}

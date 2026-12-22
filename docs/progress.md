@@ -1,13 +1,13 @@
 # Status Proyek — Wonlandia
 
 Diperbarui: 22 Desember 2026
-Branch kerja: `docs/handoff-protocol`
-Tahap aktif: **Tahap 0 selesai** — dihentikan sesuai keputusan pemilik proyek; Tahap 1 ditunda
+Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
+Tahap aktif: **Tahap 1 — 1.1 selesai**
 
 ## Ringkas
 
-Prototipe frontend statis Next.js 16 + React 19 + Tailwind v4. Lima route (`/`, `/buy`, `/find`, `/login`, `/register`).
-Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardcode di komponen.
+Frontend Next.js 16 + React 19 + Tailwind v4 dengan fondasi PostgreSQL 16 lokal + Prisma 6.
+Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjakan. Pembayaran/email belum diimplementasikan.
 
 ## Sudah selesai
 
@@ -24,11 +24,11 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 
 ## Sedang dikerjakan
 
-- (kosong)
+- Tahap 1.2: auth nyata dengan Better Auth.
 
-## Berikutnya (Tahap 1 — belum dimulai, butuh keputusan pemilik proyek)
+## Urutan Tahap 1 (diizinkan pemilik proyek)
 
-1. **1.1** Setup DB + ORM + migrasi awal (`User`, `Session`, `Boneka`, `Dashboard`, `AssetTemplate`, `Asset`, `Order`, `AuditLog`); bisa mulai dengan Postgres lokal
+1. **1.1 selesai** Setup DB + ORM + migrasi awal (`User`, `Session`, `Boneka`, `Dashboard`, `AssetTemplate`, `Asset`, `Order`, `AuditLog`), tabel pendukung Better Auth dan rate limit; seed dev.
 2. **1.2** Auth nyata: register (username, email, password, kode aktivasi), login username+password, logout, proteksi `/dashboard`
 3. **1.3** Aktivasi boneka sekali pakai (atomik, transaksi DB), scan NFC di halaman register, rate limit
 4. **1.4** Find Yours dinamis: `GET /api/find/[code]`, rate limit per IP, ringkasan karakter/garasi/lemari/kantor/keluarga, scan QR
@@ -40,9 +40,8 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 ## Blocker
 
 - **Angka ekonomi belum ada** (fee cerai, syarat WD) — lihat `docs/keputusan.md`, jangan dikarang. (Tahap 3)
-- **Kredensial layanan belum ada** (DB, auth secret, Resend, Midtrans, storage). Tahap 1.1 bisa mulai dengan Postgres lokal + secret buatan sendiri; Midtrans/Resend baru perlu di Tahap 1.2+/2.
-- **Tahap 1 ditunda** oleh pemilik proyek.
-- **Stack DB/ORM dan ketersediaan Postgres lokal menunggu keputusan pemilik proyek**; jangan mulai Tahap 1 sebelum keputusan tersebut.
+- DB dan secret auth tersedia. Layanan pembayaran/email/storage di luar lingkup Tahap 1.
+- Tidak ada blocker aktif Tahap 1; berhenti setelah 1.7.
 
 ## Verifikasi terakhir
 
@@ -102,3 +101,11 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Review diff: tidak ada klaim kode aktivasi dikirim lewat email; Login tersedia di navbar desktop, menu mobile, dan hero; nominal UI memakai Rupiah dengan leaderboard `Rp 8,8 M`; `DESIGN.md` selaras; README berbahasa Indonesia dan nama paket `wonlandia`.
 - Koreksi dokumentasi: nama paket lama di `AGENTS.md` dan helper Rupiah yang belum tercatat di peta `CLAUDE.md`.
 - Gap prototipe yang tetap ditunda ke Tahap 1.2: form login masih memakai email, belum username + password sesuai keputusan target. Tidak ada implementasi DB/auth pada sesi ini.
+
+### Tahap 1.1 — fondasi database
+
+- `.env.local` diperiksa sebelum perubahan: localhost:5432/wonlandia, role postgres, schema public; gitignored.
+- Keputusan stack/scope dikonfirmasi (`f4db98a`); Better Auth mendukung Next 16 menurut dokumentasi resmi dan peer dependency.
+- Migrasi `20261222144657_foundation` berhasil diterapkan; seed Admin, Player, kode aktivasi, aset demo berhasil. Kredensial dev: `docs/development.md`.
+- Instalasi Vitest terbaru konflik dengan tipe Node 20; Vitest 4 dipakai. npm 10 mengalami error internal; instalasi via npm 11 berhasil.
+- Verifikasi 1.1: `next typegen && tsc --noEmit`, lint, build semuanya lulus; migrasi dan seed lulus.
