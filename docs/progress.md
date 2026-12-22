@@ -57,3 +57,4 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - `CLAUDE.md` dijadikan peta file + styling, aturan dipindah ke `AGENTS.md`.
 - Repo keluar dari detached HEAD ke branch `docs/handoff-protocol`.
 - Belum ada perubahan kode aplikasi.
+- Commit: `2af3d5e` (env example), `c169269` (AGENTS.md + docs).
