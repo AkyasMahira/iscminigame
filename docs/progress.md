@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
-Tahap aktif: **Tahap 1 — 1.4 selesai**
+Tahap aktif: **Tahap 1 — 1.5 selesai**
 
 ## Ringkas
 
@@ -24,7 +24,7 @@ Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjak
 
 ## Sedang dikerjakan
 
-- Tahap 1.5: dashboard shell dengan kepemilikan server.
+- Tahap 1.6: halaman profil permanen, loading/error, metadata.
 
 ## Urutan Tahap 1 (diizinkan pemilik proyek)
 
@@ -132,3 +132,10 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Ringkasan karakter, garasi, lemari, kantor, keluarga; tombol aksi disabled + ajakan login; valuasi null ditampilkan belum ditetapkan.
 - Scan QR melalui BarcodeDetector/kamera, NFC dan input manual; browser tanpa dukungan QR mendapat petunjuk fallback.
 - Verifikasi: typegen + typecheck, lint, build, 8 tes Vitest lulus (termasuk privasi DTO dan rate limit serentak).
+
+### Tahap 1.5 — dashboard shell
+
+- Dashboard Server Component dari sesi pemilik, ringkasan valuasi/karakter/rumah/kendaraan.
+- Enam menu Garasi, Lemari, Kantor, Dompet, Keluarga, Toko menuju halaman placeholder terkunci; semuanya memeriksa sesi dan kepemilikan.
+- Build pertama menemukan Navbar `usePathname` di route dinamis perlu Suspense; diperbaiki, build kedua hijau.
+- Verifikasi akhir: typegen + typecheck, lint, build lulus; 8 tes Vitest lulus.
