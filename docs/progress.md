@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
-Tahap aktif: **Tahap 1 — 1.2 selesai**
+Tahap aktif: **Tahap 1 — 1.3 selesai**
 
 ## Ringkas
 
@@ -24,7 +24,7 @@ Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjak
 
 ## Sedang dikerjakan
 
-- Tahap 1.3: validasi aktivasi, NFC, dan pengujian transaksi.
+- Tahap 1.4: Find Yours dari DB dan scan QR.
 
 ## Urutan Tahap 1 (diizinkan pemilik proyek)
 
@@ -117,3 +117,10 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Smoke HTTP lokal: login Admin 200, sesi username `admin_dev`, logout 200; kompatibilitas Better Auth–Next 16 teruji.
 - Vitest proteksi role/kepemilikan; Origin check dan rate limit DB pada registrasi/login.
 - Verifikasi akhir: typegen + typecheck, lint, build, Vitest lulus. Dua peringatan lint navigasi diperbaiki menggunakan router Next.
+
+### Tahap 1.3 — aktivasi dan NFC
+
+- Endpoint validasi format/ketersediaan/kedaluwarsa, rate limit, tombol periksa kode, scan NFC register.
+- Transaksi klaim kode bersyarat + unique owner memastikan satu boneka = satu akun; invalid/expired/duplikat menggagalkan seluruh transaksi.
+- Vitest integrasi PostgreSQL: dua registrasi bersamaan hanya satu berhasil, tidak ada akun yatim, reuse ditolak, kode expired/unknown ditolak, role injection ditolak, akun duplikat tidak mengonsumsi kode.
+- Verifikasi: typegen + typecheck, lint, build, 6 tes Vitest lulus. NFC fisik masih perlu perangkat Android kompatibel.

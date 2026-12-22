@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { ChamferBox } from "@/components/chamfer-box";
 import { Skyline } from "@/components/hero";
 import { Boyo, Suro } from "@/components/mascots";
-import { CODE_RE, normalizeCode } from "@/lib/codes";
+import { CODE_RE, normalizeCode, scannedCode } from "@/lib/codes";
+import { NFC_MESSAGES, useNfc } from "@/components/find/use-nfc";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
@@ -88,6 +89,21 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [codeStatus, setCodeStatus] = useState("");
+  const nfc = useNfc((text) => {
+    const kode = scannedCode(text);
+    setV((value) => ({ ...value, kode }));
+    setCodeStatus("");
+  });
+
+  const checkCode = async () => {
+    setCodeStatus("Memeriksa kode…");
+    try {
+      const response = await fetch(`/api/activation/${encodeURIComponent(v.kode)}`, { cache: "no-store" });
+      const data = await response.json();
+      setCodeStatus(response.ok ? "Kode tersedia. Kode akan diklaim saat akun dibuat." : data.error);
+    } catch { setCodeStatus("Tidak dapat memeriksa kode. Coba lagi."); }
+  };
 
   const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setV({ ...v, [k]: k === "kode" ? normalizeCode(e.target.value) : e.target.value });
@@ -230,6 +246,15 @@ export function AuthForm({ mode }: { mode: Mode }) {
                       spellCheck={false}
                     />
                   </Field>
+                  <div className="flex gap-4 text-sm text-cyber">
+                    <button type="button" onClick={checkCode}>Periksa kode</button>
+                    <button type="button" onClick={nfc.state === "scanning" ? nfc.stop : nfc.start}>
+                      {nfc.state === "scanning" ? "Batalkan NFC" : "Scan NFC"}
+                    </button>
+                  </div>
+                  <p role="status" className="text-xs text-mist">
+                    {codeStatus} {nfc.state !== "idle" && NFC_MESSAGES[nfc.state]}
+                  </p>
                 </>
               )}
 
