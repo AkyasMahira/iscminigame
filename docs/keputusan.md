@@ -10,7 +10,7 @@ Terakhir diperbarui: 22 Desember 2026
 | # | Keputusan | Default yang dipakai | Status | Catatan |
 | --- | --- | --- | --- | --- |
 | 1 | Login | username + password (email untuk notifikasi) | DEFAULT | Sesuai dokumen §3.4 |
-| 2 | Mata uang tampilan | Rupiah (Rp) di seluruh UI | DEFAULT | Leaderboard & `DESIGN.md` masih `$`, perlu diseragamkan |
+| 2 | Mata uang tampilan | Rupiah (Rp) di seluruh UI | CONFIRMED | Leaderboard ringkas `Rp 8,8 M` (disetujui pemilik proyek); helper `formatRupiah` & `formatRupiahShort` di `src/lib/utils.ts` |
 | 3 | Database + ORM | PostgreSQL (Neon/Supabase) + Prisma | DEFAULT | Belum ada DB maupun kredensial |
 | 4 | Auth | Better Auth (plugin username + field role) | DEFAULT | Alternatif: Auth.js Credentials |
 | 5 | Payment gateway | Midtrans Snap (mulai sandbox) | DEFAULT | Alternatif: Xendit |

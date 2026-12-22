@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `docs/handoff-protocol`
-Tahap aktif: **Tahap 0** — 0.6, 0.2, 0.3, 0.4 selesai; 0.5 belum
+Tahap aktif: **Tahap 0 selesai** — dihentikan sesuai keputusan pemilik proyek; Tahap 1 ditunda
 
 ## Ringkas
 
@@ -16,21 +16,26 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 - [x] `/find`: input kode + Web NFC + preview read-only (data `SAMPLE_PROFILES`)
 - [x] `/login` dan `/register`: form dengan validasi, tanpa backend
 - [x] Dokumen: `docs/rencana-implementasi.md`, `docs/keputusan.md`, `AGENTS.md`, `.env.example`
-- [x] **0.6** `npm install` + verifikasi hijau (`lint`, `next typegen`, `tsc --noEmit`); `node_modules` sudah ada
+- [x] **0.6** `npm install` + verifikasi hijau (`lint`, `next typegen`, `tsc --noEmit`, `build`)
 - [x] **0.2** Copy kode aktivasi: `buy-boneka.tsx` (4 titik), `shipping-form.tsx` (2 titik), `auth-form.tsx` (hint) → "kode aktivasi tercetak di dalam kemasan"
 - [x] **0.3** Tombol Login: `navbar.tsx` (desktop + menu mobile, di samping Create Account) dan `hero.tsx` (Login + Create Account di bawah CTA utama)
 - [x] **0.4** Mata uang: helper `formatRupiah` & `formatRupiahShort` di `src/lib/utils.ts`; leaderboard pakai `Rp 8,8 M`, preview Find & Buy pakai format penuh; `DESIGN.md` diselaraskan
+- [x] **0.5** `README.md` ditulis ulang (bahasa Indonesia), paket di-rename `iscminigame` → `wonlandia` (`package.json` + `package-lock.json`)
 
 ## Sedang dikerjakan
 
 - (kosong)
 
-## Berikutnya (urut, sisa Tahap 0)
+## Berikutnya (Tahap 1 — belum dimulai, butuh keputusan pemilik proyek)
 
-1. **0.5** Tulis ulang `README.md`, rename `package.json` → `wonlandia` (file map `CLAUDE.md` sudah beres)
-2. `npm run build` sebagai verifikasi akhir tahap
-3. **Berhenti di Tahap 0** (keputusan pemilik proyek: Tahap 1 ditunda)
-4. Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell) — lihat `docs/rencana-implementasi.md` §5
+1. **1.1** Setup DB + ORM + migrasi awal (`User`, `Session`, `Boneka`, `Dashboard`, `AssetTemplate`, `Asset`, `Order`, `AuditLog`); bisa mulai dengan Postgres lokal
+2. **1.2** Auth nyata: register (username, email, password, kode aktivasi), login username+password, logout, proteksi `/dashboard`
+3. **1.3** Aktivasi boneka sekali pakai (atomik, transaksi DB), scan NFC di halaman register, rate limit
+4. **1.4** Find Yours dinamis: `GET /api/find/[code]`, rate limit per IP, ringkasan karakter/garasi/lemari/kantor/keluarga, scan QR
+5. **1.5** Dashboard `/dashboard` (Server Component) + 6 tombol menu
+6. **1.6–1.7** `/find/[code]` permanen; `Order` disiapkan untuk gateway
+
+Detail lengkap: `docs/rencana-implementasi.md` §5.
 
 ## Blocker
 
@@ -46,7 +51,7 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 | `npm run lint` | ✅ exit 0, tanpa error |
 | `npx next typegen` | ✅ menghasilkan `.next/types` (`.next/` gitignored) |
 | `npx tsc --noEmit` | ✅ exit 0 **setelah** `next typegen`. Tanpa typegen gagal: tipe global `LayoutProps<"/">` belum ada |
-| `npm run build` | belum dijalankan |
+| `npm run build` | ✅ exit 0; 8 halaman statis (`/`, `/buy`, `/find`, `/login`, `/register` + not-found) |
 
 ## Log sesi
 
@@ -55,14 +60,13 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 - Menambah `AGENTS.md` (sumber kebenaran aturan), `docs/rencana-implementasi.md`, `docs/keputusan.md`, `docs/progress.md`, `.env.example`.
 - `CLAUDE.md` dijadikan peta file + styling, aturan dipindah ke `AGENTS.md`.
 - Repo keluar dari detached HEAD ke branch `docs/handoff-protocol`.
-- Belum ada perubahan kode aplikasi.
 - Commit: `2af3d5e` (env example), `c169269` (AGENTS.md + docs), `a23a996` (hash progress).
 
 ### 22 Des 2026 — cold-start test (model setelah switch)
 
 - `npm install`, `npx next typegen`, `npm run lint` + `npx tsc --noEmit` hijau.
 - Temuan: `tsc` butuh `next typegen` dulu di checkout bersih; `package-lock.json` berubah setelah `npm install`.
-- Loop ditutup: commit `9e6663a` (lockfile), commit `232e1a9` (`docs/progress.md` + `AGENTS.md`).
+- Commit: `9e6663a` (lockfile), `232e1a9` (`docs/progress.md` + `AGENTS.md`).
 
 ### 22 Des 2026 — Tahap 0.2
 
@@ -81,4 +85,11 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 - `formatRupiah` (penuh) + `formatRupiahShort` (ringkas: `Rp 8,8 M`) di `src/lib/utils.ts`.
 - Leaderboard: `wealth` jadi number, tampil ringkas. Preview Find & Buy pakai helper; `rupiah()` lokal dihapus; `DESIGN.md` `$8,800M` → `Rp 8,8 M`.
 - Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅.
-- Commit: `fix: unify currency to IDR with shared formatters`.
+- Commit: `bfdd6f5` (`fix: unify currency to IDR with shared formatters`).
+
+### 22 Des 2026 — Tahap 0.5 + build
+
+- `README.md` ditulis ulang; paket di-rename `wonlandia`.
+- Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅, `npm run build` ✅.
+- Commit: `docs: rewrite README for Wonlandia`, `chore: rename package to wonlandia`.
+- **Tahap 0 selesai. Berhenti di sini sesuai keputusan pemilik proyek.**
