@@ -48,6 +48,14 @@ Tanpa `TRUST_PROXY=true`, request memakai bucket lokal bersama agar header IP
 buatan client tidak dapat melewati batas. Untuk deployment di belakang reverse proxy,
 aktifkan variabel itu hanya bila proxy menimpa `X-Real-IP` dengan IP koneksi asli.
 Jangan mengekspos server origin langsung ketika mode tersebut aktif.
+Baris `RateLimit` yang kedaluwarsa lebih dari satu menit dibersihkan oportunistik
+saat window baru dimulai; tidak memerlukan cron terpisah.
+
+Catatan Next 16 `cacheComponents`: halaman dinamis di-stream dari static shell.
+`notFound()` yang terjadi saat request pada `/find/[code]` tetap berstatus HTTP 200
+dengan UI not-found dan `noindex` (metadata halaman); API `/api/find/[code]` tetap
+mengembalikan 404. Jika status 404 halaman wajib, pengecekan harus dilakukan di
+`src/proxy.ts` sebelum streaming dimulai.
 
 ## Order (1.7)
 

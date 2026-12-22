@@ -55,7 +55,7 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 | `npx next typegen` | ✅ menghasilkan `.next/types` (`.next/` gitignored) |
 | `npx tsc --noEmit` | ✅ exit 0 **setelah** `next typegen`. Tanpa typegen gagal: tipe global `LayoutProps<"/">` belum ada |
 | `npm run build` | ✅ exit 0; route publik, auth API, dashboard/Admin, profil dinamis terkompilasi |
-| `npm test` | ✅ 8 tes pada 3 file; termasuk transaksi serentak PostgreSQL dan proteksi role |
+| `npm test` | ✅ 9 tes pada 3 file; termasuk transaksi serentak PostgreSQL, proteksi role, dan cleanup rate limit |
 | `npx tsx scripts/smoke.ts` | ✅ HTTP nyata register/reuse, login/sesi/logout, role, dashboard, profil, Origin, 429 |
 
 ## Log sesi
@@ -160,3 +160,11 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Verifikasi akhir: typegen + typecheck, lint tanpa warning, build, 8 tes Vitest, smoke HTTP end-to-end lulus.
 - Commit implementasi: `f4db98a` keputusan, `f68f486` 1.1, `b2b177c` 1.2, `71881a2` 1.3, `cf19053` 1.4, `ff213f6` 1.5, `a1b54c8` 1.6; commit 1.7 memuat entri ini.
 - Berhenti di akhir 1.7. Tidak ada merge main, integrasi Midtrans/Resend/Storage, atau implementasi ekonomi.
+
+### 22 Des 2026 — tindak lanjut verifikasi Tahap 1
+
+- `RateLimit`: baris kedaluwarsa (>1 menit) dibersihkan saat window baru dimulai; tes integrasi ditambah (total 9 tes lulus).
+- `.env.example`: `DIRECT_URL` dihapus karena tidak dipakai schema Prisma.
+- Investigasi status `/find/[code]` tidak dikenal: dengan `cacheComponents`, `notFound()` saat request tetap HTTP 200 + `noindex` (perilaku yang didokumentasikan Next 16); refactor page di luar Suspense tidak mengubah status dan dikembalikan. Catatan ditambahkan di `docs/development.md`. `/api/find/[code]` tetap 404.
+- Data pendukung form register belum diubah — menunggu keputusan field dari pemilik proyek.
+- Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅, `npm test` ✅ (9), `npm run build` ✅.
