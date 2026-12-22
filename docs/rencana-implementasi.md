@@ -5,6 +5,8 @@
 **Acuan:** *Wonlandia: Dokumen Perancangan Web App (Draft 1)* dan `DESIGN.md`
 **Basis kode:** worktree `lucky-orchid`, commit terakhir `e0727dd`
 
+> **Snapshot 21 Des 2026 (sebelum Tahap 0).** Status terkini, keputusan, dan langkah berikutnya ada di [`progress.md`](progress.md) dan [`keputusan.md`](keputusan.md).
+
 ---
 
 ## 1. Ringkasan Eksekutif
