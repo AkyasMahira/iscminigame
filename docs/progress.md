@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
-Tahap aktif: **Tahap 1 — 1.1 selesai**
+Tahap aktif: **Tahap 1 — 1.2 selesai**
 
 ## Ringkas
 
@@ -24,7 +24,7 @@ Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjak
 
 ## Sedang dikerjakan
 
-- Tahap 1.2: auth nyata dengan Better Auth.
+- Tahap 1.3: validasi aktivasi, NFC, dan pengujian transaksi.
 
 ## Urutan Tahap 1 (diizinkan pemilik proyek)
 
@@ -109,3 +109,11 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Migrasi `20261222144657_foundation` berhasil diterapkan; seed Admin, Player, kode aktivasi, aset demo berhasil. Kredensial dev: `docs/development.md`.
 - Instalasi Vitest terbaru konflik dengan tipe Node 20; Vitest 4 dipakai. npm 10 mengalami error internal; instalasi via npm 11 berhasil.
 - Verifikasi 1.1: `next typegen && tsc --noEmit`, lint, build semuanya lulus; migrasi dan seed lulus.
+
+### Tahap 1.2 — auth nyata
+
+- Login username/password, sesi/logout Better Auth, role non-input, proxy Next 16 + pemeriksaan sesi server, redirect Admin/Player.
+- Registrasi membuat akun, klaim kode, dashboard, audit secara atomik; endpoint signup bawaan tidak dipublikasikan.
+- Smoke HTTP lokal: login Admin 200, sesi username `admin_dev`, logout 200; kompatibilitas Better Auth–Next 16 teruji.
+- Vitest proteksi role/kepemilikan; Origin check dan rate limit DB pada registrasi/login.
+- Verifikasi akhir: typegen + typecheck, lint, build, Vitest lulus. Dua peringatan lint navigasi diperbaiki menggunakan router Next.

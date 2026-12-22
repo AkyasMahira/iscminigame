@@ -32,3 +32,19 @@ karena npm 10 mengalami error internal `edgesOut`.
 Seed idempoten: tidak mengganti password atau mengaktifkan ulang kode yang sudah terpakai.
 Seed menolak database nonlokal dan `NODE_ENV=production`.
 Valuasi aset demo belum ditetapkan (`null`), bukan harga ekonomi.
+
+## Auth dan keamanan request
+
+Login hanya username/password lewat Better Auth. Registrasi memakai `/api/register`,
+bukan signup bawaan, supaya akun + klaim kode + dashboard + audit atomik dalam Prisma.
+Hash password memakai `better-auth/crypto`; sesi dan cookie dikelola Better Auth.
+Endpoint auth yang dipublikasikan hanya login username, get-session, dan logout.
+Role tidak diterima dari input registrasi. Proxy hanya redirect optimistis;
+halaman terlindungi selalu membaca sesi asli di server.
+
+`BETTER_AUTH_URL` harus sama dengan origin aplikasi (lokal `http://localhost:3000`).
+POST wajib Origin yang cocok. Rate limit memakai counter atomik PostgreSQL.
+Tanpa `TRUST_PROXY=true`, request memakai bucket lokal bersama agar header IP
+buatan client tidak dapat melewati batas. Untuk deployment di belakang reverse proxy,
+aktifkan variabel itu hanya bila proxy menimpa `X-Real-IP` dengan IP koneksi asli.
+Jangan mengekspos server origin langsung ketika mode tersebut aktif.

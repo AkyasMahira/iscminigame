@@ -2,28 +2,31 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ChamferBox } from "@/components/chamfer-box";
 import { Skyline } from "@/components/hero";
 import { Boyo, Suro } from "@/components/mascots";
-import { CODE_RE, normalizeCode } from "@/components/find/data";
+import { CODE_RE, normalizeCode } from "@/lib/codes";
+import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 type Mode = "login" | "register";
-type Values = { email: string; password: string; confirm: string; kode: string };
+type Values = { username: string; email: string; password: string; confirm: string; kode: string };
 type Errors = Partial<Record<keyof Values, string>>;
 
-const EMPTY: Values = { email: "", password: "", confirm: "", kode: "" };
+const EMPTY: Values = { username: "", email: "", password: "", confirm: "", kode: "" };
 
 const inputCls =
   "clip-chamfer-sm w-full border border-white/10 bg-well px-3 py-3 text-sm text-white outline-none transition-colors placeholder:text-ash focus:border-cyber focus:shadow-[0_0_14px_rgba(0,240,255,0.25)] aria-[invalid=true]:border-blaze";
 
 function validate(mode: Mode, v: Values): Errors {
   const e: Errors = {};
-  if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = "Email tidak valid.";
+  if (!/^[a-zA-Z0-9_.]{3,30}$/.test(v.username.trim())) e.username = "Username 3–30 karakter: huruf, angka, titik, atau garis bawah.";
   if (mode === "login") {
     if (!v.password) e.password = "Password wajib diisi.";
     return e;
   }
+  if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = "Email tidak valid.";
   if (v.password.length < 8) e.password = "Password minimal 8 karakter.";
   else if (!/[A-Za-z]/.test(v.password) || !/\d/.test(v.password))
     e.password = "Gunakan kombinasi huruf dan angka.";
@@ -77,21 +80,43 @@ function Field({
 }
 
 export function AuthForm({ mode }: { mode: Mode }) {
+  const router = useRouter();
   const isReg = mode === "register";
   const [v, setV] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [show, setShow] = useState(false);
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
 
   const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setV({ ...v, [k]: k === "kode" ? normalizeCode(e.target.value) : e.target.value });
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const err = validate(mode, v);
     setErrors(err);
-    // Belum ada backend: autentikasi disimulasikan.
-    if (Object.keys(err).length === 0) setDone(true);
+    if (Object.keys(err).length !== 0 || busy) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      if (isReg) {
+        const response = await fetch("/api/register", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: v.username, email: v.email, password: v.password, kode: v.kode }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? "Pendaftaran gagal.");
+        setDone(true);
+      } else {
+        const result = await authClient.signIn.username({ username: v.username.trim(), password: v.password });
+        if (result.error) throw new Error("Username/password salah atau terlalu banyak percobaan.");
+        router.replace("/dashboard");
+        router.refresh();
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Layanan tidak tersedia.");
+    } finally { setBusy(false); }
   };
 
   const s = strength(v.password);
@@ -124,21 +149,21 @@ export function AuthForm({ mode }: { mode: Mode }) {
               </h1>
               <p className="mx-auto mt-3 max-w-sm text-sm text-mist">
                 {isReg
-                  ? `Boneka ${v.kode} akan ditautkan ke ${v.email}.`
-                  : `Masuk sebagai ${v.email}.`}
+                  ? `Boneka ${v.kode} sudah ditautkan ke ${v.username}. Silakan login.`
+                  : `Masuk sebagai ${v.username}.`}
               </p>
               <Link
-                href="/find"
+                href="/login"
                 className="clip-chamfer-sm mt-6 inline-block bg-gradient-to-r from-magenta to-tangerine px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-night"
               >
-                Lihat bonekamu
+                Login
               </Link>
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="space-y-4">
               <div>
                 <h1 className="font-display text-2xl font-black uppercase tracking-[0.1em] text-white text-glow sm:text-3xl">
-                  {isReg ? "Create Account" : "Login"}
+                  {isReg ? "Buat akun" : "Login"}
                 </h1>
                 <p className="mt-2 text-sm text-mist">
                   {isReg
@@ -147,9 +172,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 </p>
               </div>
 
-              <Field id="email" label="Email" error={errors.email}>
-                <input {...props("email", "email")} type="email" autoComplete="email" inputMode="email" placeholder="kamu@email.com" />
+              <Field id="username" label="Username" error={errors.username}>
+                <input {...props("username", "username")} autoComplete="username" maxLength={30} />
               </Field>
+              {isReg && <Field id="email" label="Email (notifikasi)" error={errors.email}>
+                <input {...props("email", "email")} type="email" autoComplete="email" inputMode="email" placeholder="kamu@email.com" />
+              </Field>}
 
               <Field id="password" label="Password" error={errors.password}>
                 <div className="relative">
@@ -207,10 +235,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
               <button
                 type="submit"
+                disabled={busy}
                 className="clip-chamfer-sm w-full bg-gradient-to-r from-magenta to-tangerine px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-night transition-all hover:shadow-[0_0_24px_rgba(255,42,133,0.55)]"
               >
-                {isReg ? "Buat akun" : "Masuk"}
+                {busy ? "Memproses…" : isReg ? "Buat akun" : "Masuk"}
               </button>
+              {message && <p role="alert" className="text-sm text-blaze">{message}</p>}
 
               <p className="text-center text-sm text-mist">
                 {isReg ? "Sudah punya akun?" : "Belum punya akun?"}{" "}
