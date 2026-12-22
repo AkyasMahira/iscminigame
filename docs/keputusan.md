@@ -9,15 +9,19 @@ Terakhir diperbarui: 22 Desember 2026
 
 | # | Keputusan | Default yang dipakai | Status | Catatan |
 | --- | --- | --- | --- | --- |
-| 1 | Login | username + password (email untuk notifikasi) | DEFAULT | Sesuai dokumen §3.4 |
+| 1 | Login | username + password (email untuk notifikasi) | CONFIRMED | Keputusan pemilik proyek, Tahap 1 |
 | 2 | Mata uang tampilan | Rupiah (Rp) di seluruh UI | CONFIRMED | Leaderboard ringkas `Rp 8,8 M` (disetujui pemilik proyek); helper `formatRupiah` & `formatRupiahShort` di `src/lib/utils.ts` |
-| 3 | Database + ORM | PostgreSQL (Neon/Supabase) + Prisma | DEFAULT | Belum ada DB maupun kredensial |
-| 4 | Auth | Better Auth (plugin username + field role) | DEFAULT | Alternatif: Auth.js Credentials |
+| 3 | Database + ORM | PostgreSQL 16 lokal via DBngin + Prisma | CONFIRMED | localhost:5432, database wonlandia, role postgres, trust lokal; URL di .env.local telah diperiksa |
+| 4 | Auth | Better Auth (plugin username + field role) | CONFIRMED | Dokumentasi resmi /docs/integrations/next dan peer dependency 1.7.31 mendukung Next 16; berhenti dan lapor jika integrasi bermasalah |
 | 5 | Payment gateway | Midtrans Snap (mulai sandbox) | DEFAULT | Alternatif: Xendit |
 | 6 | Email transaksional | Resend | DEFAULT | Hanya konfirmasi pembayaran/transfer |
 | 7 | Storage aset | Supabase Storage | DEFAULT | Foto berita, logo sponsor, model 3D |
 | 8 | Validasi | Zod (form + server) | DEFAULT | — |
-| 9 | Testing | Vitest untuk aturan bisnis | OPEN | Belum ada test runner |
+| 9 | Testing | Vitest untuk aturan bisnis | CONFIRMED | Aktivasi sekali pakai, validasi kode, proteksi role |
+| 10 | Format kode aktivasi | WONL-XXXX-XXXX | CONFIRMED | Huruf kapital A–Z dan digit 0–9; sekali pakai, tercetak dalam kemasan |
+| 11 | Seed development | Admin + kode aktivasi dan profil demo | CONFIRMED | Kredensial dev didokumentasikan; tidak untuk produksi |
+| 12 | Rate limit Find Yours | Sederhana, in-memory atau tabel DB | CONFIRMED | Per IP; juga lindungi validasi kode dan registrasi |
+| 13 | Lingkup sesi | Tahap 1.1–1.7 saja | CONFIRMED | Berhenti sebelum ekonomi; tanpa integrasi Midtrans/Resend/Storage |
 
 ## Angka ekonomi — BELUM ADA, JANGAN DIKARANG
 
@@ -47,10 +51,11 @@ Dokumen perancangan tidak menyebutkan angka pasti. Ini harus dijawab pemilik pro
 
 ## Kredensial yang dibutuhkan
 
-Belum ada satu pun. Tanpa ini, pekerjaan mentok di Tahap 0 + skema DB.
+DB lokal dan secret auth tersedia di `.env.local` worktree Tahap 1 (gitignored).
+Kredensial layanan Tahap 2 belum dibutuhkan pada lingkup ini.
 
-- [ ] `DATABASE_URL` (Postgres)
-- [ ] `BETTER_AUTH_SECRET` / secret auth
+- [x] `DATABASE_URL` (Postgres lokal; `?schema=public` hanya untuk Prisma, buang sebelum memakai pg/psql)
+- [x] `BETTER_AUTH_SECRET` / secret auth
 - [ ] `RESEND_API_KEY` + alamat pengirim
 - [ ] `MIDTRANS_SERVER_KEY` + `MIDTRANS_CLIENT_KEY` (sandbox)
 - [ ] `SUPABASE_URL` + service role key
