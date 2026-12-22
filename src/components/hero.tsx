@@ -114,18 +114,18 @@ export function Hero() {
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
-          <a
+          <Link
             href="/buy"
             className="w-full bg-gradient-to-r from-magenta to-royal px-8 py-3.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_24px_rgba(255,42,133,0.45)] transition-all hover:shadow-[0_0_38px_rgba(255,42,133,0.8)] clip-chamfer-sm sm:w-auto"
           >
             Beli Boneka
-          </a>
-          <a
+          </Link>
+          <Link
             href="/find"
             className="w-full border border-cyber bg-cyber/5 px-8 py-3.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-cyber transition-all hover:bg-cyber/15 hover:shadow-[0_0_28px_rgba(0,240,255,0.5)] clip-chamfer-sm sm:w-auto"
           >
             Cari Boneka Disini
-          </a>
+          </Link>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">

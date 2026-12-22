@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
-Tahap aktif: **Tahap 1 — 1.5 selesai**
+Tahap aktif: **Tahap 1 — 1.6 selesai**
 
 ## Ringkas
 
@@ -24,7 +24,7 @@ Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjak
 
 ## Sedang dikerjakan
 
-- Tahap 1.6: halaman profil permanen, loading/error, metadata.
+- Tahap 1.7: kesiapan Order dan copy Buy; verifikasi alur akhir.
 
 ## Urutan Tahap 1 (diizinkan pemilik proyek)
 
@@ -139,3 +139,10 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Enam menu Garasi, Lemari, Kantor, Dompet, Keluarga, Toko menuju halaman placeholder terkunci; semuanya memeriksa sesi dan kepemilikan.
 - Build pertama menemukan Navbar `usePathname` di route dinamis perlu Suspense; diperbaiki, build kedua hijau.
 - Verifikasi akhir: typegen + typecheck, lint, build lulus; 8 tes Vitest lulus.
+
+### Tahap 1.6 — halaman pendukung
+
+- `/find/[code]` permanen dari DB, read-only dan memakai bucket rate limit yang sama dengan API; metadata profil, dashboard, admin.
+- Loading, error, dan not-found berbahasa Indonesia. Navbar route dinamis dibungkus Suspense.
+- Lint menemukan anchor lama Hero ke `/find`; CTA internal diperbaiki menjadi Next Link.
+- Verifikasi akhir: typegen + typecheck, lint, build, 8 tes lulus. Smoke HTTP profil publik/API 200, kode tersedia 200, guest dashboard redirect 307 ke login.

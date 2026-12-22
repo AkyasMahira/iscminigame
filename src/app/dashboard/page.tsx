@@ -6,6 +6,8 @@ import { DASHBOARD_MENUS, requireDashboard } from "@/lib/dashboard";
 import { formatRupiah } from "@/lib/utils";
 import { LogoutButton } from "@/components/auth/logout-button";
 
+export const metadata = { title: "Dashboard — WONLANDIA", robots: { index: false, follow: false } };
+
 async function Content() {
   const { user, dashboard } = await requireDashboard();
   const values = dashboard.assets.map((a) => a.template.value);

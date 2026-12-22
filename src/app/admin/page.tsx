@@ -3,6 +3,8 @@ import { requireSession } from "@/lib/session";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { ChamferBox } from "@/components/chamfer-box";
 
+export const metadata = { title: "Admin — WONLANDIA", robots: { index: false, follow: false } };
+
 async function Content() {
   const { user } = await requireSession(["ADMIN", "MASTER_ADMIN"]);
   return <main className="mx-auto max-w-3xl p-8">
