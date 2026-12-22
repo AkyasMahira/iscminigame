@@ -13,10 +13,9 @@ import {
   type Shipping,
   type ShippingErrors,
 } from "@/components/buy/shipping-form";
-import { cn } from "@/lib/utils";
+import { cn, formatRupiah } from "@/lib/utils";
 
 const PRICE = 200_000;
-const rupiah = (n: number) => "Rp " + n.toLocaleString("id-ID");
 
 const STEPS = ["Pilih boneka", "Isi data", "Pembayaran", "Selesai"];
 
@@ -122,7 +121,7 @@ export function BuyBoneka() {
                   ))}
                 </div>
                 <p className="mt-4 text-center font-display text-2xl font-bold text-gold text-glow-gold">
-                  {rupiah(PRICE)}
+                  {formatRupiah(PRICE)}
                 </p>
               </ChamferBox>
 
@@ -145,7 +144,7 @@ export function BuyBoneka() {
                 </ul>
                 <div className="mt-auto pt-8">
                   <button type="button" onClick={() => go(1)} className={cn(ctaCls, "w-full")}>
-                    Beli sekarang · {rupiah(PRICE)}
+                    Beli sekarang · {formatRupiah(PRICE)}
                   </button>
                 </div>
               </ChamferBox>
@@ -204,9 +203,9 @@ export function BuyBoneka() {
               <ChamferBox gradient="from-royal/70 to-cyber/60" innerClassName="p-5 sm:p-7">
                 <h2 className="font-display text-sm font-extrabold uppercase tracking-[0.16em] text-white">Ringkasan</h2>
                 <dl className="mt-4 space-y-2 text-sm">
-                  <div className="flex justify-between"><dt className="text-mist">{edition.name}</dt><dd className="text-white">{rupiah(PRICE)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-mist">{edition.name}</dt><dd className="text-white">{formatRupiah(PRICE)}</dd></div>
                   <div className="flex justify-between"><dt className="text-mist">Ongkir</dt><dd className="text-white">Gratis</dd></div>
-                  <div className="flex justify-between border-t border-white/10 pt-2 font-semibold"><dt className="text-white">Total</dt><dd className="text-gold">{rupiah(PRICE)}</dd></div>
+                  <div className="flex justify-between border-t border-white/10 pt-2 font-semibold"><dt className="text-white">Total</dt><dd className="text-gold">{formatRupiah(PRICE)}</dd></div>
                 </dl>
                 <div className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-mist">
                   <p className="font-semibold text-white">{shipping.nama} · {shipping.telepon}</p>
@@ -214,7 +213,7 @@ export function BuyBoneka() {
                   <p className="mt-1">Kode aktivasi ada di dalam kemasan boneka.</p>
                 </div>
                 <div className="mt-6 flex flex-col gap-3">
-                  <button type="button" onClick={() => go(3)} className={ctaCls}>Bayar {rupiah(PRICE)}</button>
+                  <button type="button" onClick={() => go(3)} className={ctaCls}>Bayar {formatRupiah(PRICE)}</button>
                   <button type="button" onClick={() => go(1)} className={ghostCls}>Ubah alamat</button>
                 </div>
               </ChamferBox>

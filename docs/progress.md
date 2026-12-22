@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `docs/handoff-protocol`
-Tahap aktif: **Tahap 0** — 0.6, 0.2, 0.3 selesai; 0.4–0.5 belum
+Tahap aktif: **Tahap 0** — 0.6, 0.2, 0.3, 0.4 selesai; 0.5 belum
 
 ## Ringkas
 
@@ -19,6 +19,7 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 - [x] **0.6** `npm install` + verifikasi hijau (`lint`, `next typegen`, `tsc --noEmit`); `node_modules` sudah ada
 - [x] **0.2** Copy kode aktivasi: `buy-boneka.tsx` (4 titik), `shipping-form.tsx` (2 titik), `auth-form.tsx` (hint) → "kode aktivasi tercetak di dalam kemasan"
 - [x] **0.3** Tombol Login: `navbar.tsx` (desktop + menu mobile, di samping Create Account) dan `hero.tsx` (Login + Create Account di bawah CTA utama)
+- [x] **0.4** Mata uang: helper `formatRupiah` & `formatRupiahShort` di `src/lib/utils.ts`; leaderboard pakai `Rp 8,8 M`, preview Find & Buy pakai format penuh; `DESIGN.md` diselaraskan
 
 ## Sedang dikerjakan
 
@@ -26,11 +27,10 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 
 ## Berikutnya (urut, sisa Tahap 0)
 
-1. **0.4** Seragamkan mata uang ke Rupiah (`leaderboard.tsx`, `profile-preview.tsx`, `buy-boneka.tsx`, `DESIGN.md`); format leaderboard disepakati ringkas: `Rp 8,8 M`
-2. **0.5** Tulis ulang `README.md`, rename `package.json` → `wonlandia` (file map `CLAUDE.md` sudah beres)
-3. `npm run build` sebagai verifikasi akhir tahap
-4. **Berhenti di Tahap 0** (keputusan pemilik proyek: Tahap 1 ditunda)
-5. Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell) — lihat `docs/rencana-implementasi.md` §5
+1. **0.5** Tulis ulang `README.md`, rename `package.json` → `wonlandia` (file map `CLAUDE.md` sudah beres)
+2. `npm run build` sebagai verifikasi akhir tahap
+3. **Berhenti di Tahap 0** (keputusan pemilik proyek: Tahap 1 ditunda)
+4. Tahap 1 (skema DB → auth → aktivasi → Find Yours dari API → dashboard shell) — lihat `docs/rencana-implementasi.md` §5
 
 ## Blocker
 
@@ -74,4 +74,11 @@ Belum ada database, auth, API, session, pembayaran, atau email. Semua data hardc
 
 - Tombol Login ditambah di navbar (desktop sm+ dan menu mobile) serta di hero (Login + Create Account).
 - Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅.
-- Commit: `feat: add login button to navbar and hero`.
+- Commit: `2c0d58f` (`feat: add login button to navbar and hero`).
+
+### 22 Des 2026 — Tahap 0.4
+
+- `formatRupiah` (penuh) + `formatRupiahShort` (ringkas: `Rp 8,8 M`) di `src/lib/utils.ts`.
+- Leaderboard: `wealth` jadi number, tampil ringkas. Preview Find & Buy pakai helper; `rupiah()` lokal dihapus; `DESIGN.md` `$8,800M` → `Rp 8,8 M`.
+- Verifikasi: `next typegen && tsc --noEmit` ✅, `npm run lint` ✅.
+- Commit: `fix: unify currency to IDR with shared formatters`.

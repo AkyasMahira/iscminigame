@@ -1,6 +1,6 @@
 import { ChamferBox } from "@/components/chamfer-box";
 import { CarIcon, UfoIcon } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { cn, formatRupiah } from "@/lib/utils";
 import type { Asset, BonekaProfile } from "@/components/find/data";
 
 const RARITY: Record<Asset["rarity"], string> = {
@@ -31,7 +31,7 @@ export function ProfilePreview({ profile }: { profile: BonekaProfile }) {
   const stats = [
     { label: "Level", value: String(profile.level) },
     { label: "Peringkat", value: "#" + profile.rank },
-    { label: "Kekayaan", value: "Rp " + profile.wealth.toLocaleString("id-ID") },
+    { label: "Kekayaan", value: formatRupiah(profile.wealth) },
   ];
 
   return (

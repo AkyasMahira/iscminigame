@@ -22,7 +22,7 @@ Dokumen ini berisi panduan desain visual, tipografi, palet warna, komponen antar
 * **Neon Cyan (Primary Accent):** `#00F0FF` (Digunakan untuk *border*, garis pemisah, dan *glow* utama)
 * **Neon Magenta / Pink (Secondary Accent):** `#FF2A85` (Digunakan untuk tombol CTA utama, *badge* "TERBARU", dan aksen gradien)
 * **Cyber Purple:** `#9D4EDD` (Digunakan untuk efek *ambient glow* dan bayangan kartu berita)
-* **Gold / Wealth Yellow:** `#FFD166` (Digunakan untuk peringkat 1, teks nominal kekayaan `$8,800M`, dan indikator menu aktif)
+* **Gold / Wealth Yellow:** `#FFD166` (Digunakan untuk peringkat 1, teks nominal kekayaan `Rp 8,8 M`, dan indikator menu aktif)
 * **Warm Orange (Action Accent):** `#FF6B6B` / `#FF8E53` (Tombol pencarian dan tombol WhatsApp CS)
 
 ### Text Colors
@@ -107,7 +107,7 @@ Dokumen ini berisi panduan desain visual, tipografi, palet warna, komponen antar
   * Nomor urut (1, 2, 3, 4...) dengan warna senada peringkat.
   * Avatar inisial dalam bingkai *Diamond* (belah ketupat).
   * Nama pengguna (Bold Putih) dan `@username` (Abu-abu kecil).
-  * Nominal kekayaan rata kanan dengan font futuristik berwarna kuning emas (contoh: `$8,800M`).
+  * Nominal kekayaan rata kanan dengan font futuristik berwarna kuning emas (contoh: `Rp 8,8 M`).
 * **Search Bar (Bagian Bawah Kontainer):** Input teks gelap dengan *placeholder* `Cari username...` dan tombol pencarian oranye-pink di sisi kanan.
 
 ### 5. Customer Service & Footer Section

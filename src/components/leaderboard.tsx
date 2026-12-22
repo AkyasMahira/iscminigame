@@ -3,25 +3,25 @@
 import { useMemo, useState } from "react";
 import { ChamferBox } from "@/components/chamfer-box";
 import { SearchIcon } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { cn, formatRupiahShort } from "@/lib/utils";
 
 type Player = {
   name: string;
   username: string;
-  wealth: string;
+  wealth: number;
 };
 
 const PLAYERS: Player[] = [
-  { name: "Boyo Sang Juara", username: "boyo_legend", wealth: "$8,800M" },
-  { name: "Suro Neon", username: "suro_neon", wealth: "$7,420M" },
-  { name: "Ratu Synthwave", username: "ratu_synth", wealth: "$6,905M" },
-  { name: "Cak Lontong", username: "cak_lontong", wealth: "$5,310M" },
-  { name: "Cyber Surabaya", username: "cyber_sby", wealth: "$4,880M" },
-  { name: "Boneka Hunter", username: "boneka_hunter", wealth: "$3,975M" },
-  { name: "Neon Racer", username: "neon_racer", wealth: "$3,120M" },
-  { name: "Mbak Tahu", username: "mbak_tahu", wealth: "$2,640M" },
-  { name: "Suro Kecil", username: "suro_kecil", wealth: "$1,880M" },
-  { name: "Boyo Junior", username: "boyo_junior", wealth: "$1,205M" },
+  { name: "Boyo Sang Juara", username: "boyo_legend", wealth: 8_800_000_000 },
+  { name: "Suro Neon", username: "suro_neon", wealth: 7_420_000_000 },
+  { name: "Ratu Synthwave", username: "ratu_synth", wealth: 6_905_000_000 },
+  { name: "Cak Lontong", username: "cak_lontong", wealth: 5_310_000_000 },
+  { name: "Cyber Surabaya", username: "cyber_sby", wealth: 4_880_000_000 },
+  { name: "Boneka Hunter", username: "boneka_hunter", wealth: 3_975_000_000 },
+  { name: "Neon Racer", username: "neon_racer", wealth: 3_120_000_000 },
+  { name: "Mbak Tahu", username: "mbak_tahu", wealth: 2_640_000_000 },
+  { name: "Suro Kecil", username: "suro_kecil", wealth: 1_880_000_000 },
+  { name: "Boyo Junior", username: "boyo_junior", wealth: 1_205_000_000 },
 ];
 
 const RANK_STYLES = [
@@ -148,7 +148,7 @@ export function Leaderboard() {
                 </div>
 
                 <span className="shrink-0 font-display text-sm font-bold text-gold text-glow-gold sm:text-base">
-                  {player.wealth}
+                  {formatRupiahShort(player.wealth)}
                 </span>
               </li>
             );
