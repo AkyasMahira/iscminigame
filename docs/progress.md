@@ -2,7 +2,7 @@
 
 Diperbarui: 22 Desember 2026
 Branch kerja: `feat/tahap-1` (dari `0f52a2d`)
-Tahap aktif: **Tahap 1 — 1.3 selesai**
+Tahap aktif: **Tahap 1 — 1.4 selesai**
 
 ## Ringkas
 
@@ -24,7 +24,7 @@ Migrasi dan seed dev tersedia; integrasi auth dan profil dinamis sedang dikerjak
 
 ## Sedang dikerjakan
 
-- Tahap 1.4: Find Yours dari DB dan scan QR.
+- Tahap 1.5: dashboard shell dengan kepemilikan server.
 
 ## Urutan Tahap 1 (diizinkan pemilik proyek)
 
@@ -124,3 +124,11 @@ Detail lengkap: `docs/rencana-implementasi.md` §5.
 - Transaksi klaim kode bersyarat + unique owner memastikan satu boneka = satu akun; invalid/expired/duplikat menggagalkan seluruh transaksi.
 - Vitest integrasi PostgreSQL: dua registrasi bersamaan hanya satu berhasil, tidak ada akun yatim, reuse ditolak, kode expired/unknown ditolak, role injection ditolak, akun duplikat tidak mengonsumsi kode.
 - Verifikasi: typegen + typecheck, lint, build, 6 tes Vitest lulus. NFC fisik masih perlu perangkat Android kompatibel.
+
+### Tahap 1.4 — Find Yours dinamis
+
+- `SAMPLE_PROFILES` dihapus; `/api/find/[code]` mengambil DTO publik dari PostgreSQL tanpa email/role/session.
+- Counter rate limit atomik DB; kebijakan IP/proxy didokumentasikan di `docs/development.md`.
+- Ringkasan karakter, garasi, lemari, kantor, keluarga; tombol aksi disabled + ajakan login; valuasi null ditampilkan belum ditetapkan.
+- Scan QR melalui BarcodeDetector/kamera, NFC dan input manual; browser tanpa dukungan QR mendapat petunjuk fallback.
+- Verifikasi: typegen + typecheck, lint, build, 8 tes Vitest lulus (termasuk privasi DTO dan rate limit serentak).

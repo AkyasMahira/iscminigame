@@ -2,6 +2,7 @@ import { ChamferBox } from "@/components/chamfer-box";
 import { CarIcon, UfoIcon } from "@/components/icons";
 import { cn, formatRupiah } from "@/lib/utils";
 import type { Asset, BonekaProfile } from "@/components/find/data";
+import Link from "next/link";
 
 const RARITY: Record<Asset["rarity"], string> = {
   Common: "border-mist/50 text-mist",
@@ -15,6 +16,7 @@ const KIND_LABEL: Record<Asset["kind"], string> = {
   rumah: "Rumah",
   pakaian: "Pakaian",
   aksesori: "Aksesori",
+  kantor: "Kantor",
 };
 
 function AssetIcon({ kind, className }: { kind: Asset["kind"]; className?: string }) {
@@ -30,8 +32,8 @@ function AssetIcon({ kind, className }: { kind: Asset["kind"]; className?: strin
 export function ProfilePreview({ profile }: { profile: BonekaProfile }) {
   const stats = [
     { label: "Level", value: String(profile.level) },
-    { label: "Peringkat", value: "#" + profile.rank },
-    { label: "Kekayaan", value: formatRupiah(profile.wealth) },
+    { label: "Karakter", value: profile.edition },
+    { label: "Valuasi", value: profile.wealth === null ? "Belum ditetapkan" : formatRupiah(profile.wealth) },
   ];
 
   return (
@@ -59,7 +61,7 @@ export function ProfilePreview({ profile }: { profile: BonekaProfile }) {
               profile.mine ? "border-gold text-gold" : "border-cyber/60 text-cyber",
             )}
           >
-            {profile.mine ? "Milikmu" : "Milik pemain lain"}
+            {profile.mine ? "Milikmu" : "Profil publik"}
           </span>
           <span className="clip-chamfer-sm border border-white/15 px-3 py-1.5 font-mono text-[11px] tracking-wider text-mist">
             {profile.code}
@@ -103,8 +105,18 @@ export function ProfilePreview({ profile }: { profile: BonekaProfile }) {
         ))}
       </ul>
 
-      <p className="mt-6 text-xs text-ash">
-        Semua profil bersifat publik. Mengelola aset dan mendandani boneka tersedia di modul berikutnya.
+      <dl className="mt-6 grid gap-3 text-sm text-mist sm:grid-cols-2">
+        <div><dt>Garasi</dt><dd>{profile.assets.filter((a) => a.kind === "mobil").length} kendaraan</dd></div>
+        <div><dt>Lemari</dt><dd>{profile.assets.filter((a) => a.kind === "pakaian" || a.kind === "aksesori").length} koleksi</dd></div>
+        <div><dt>Kantor</dt><dd>{profile.assets.filter((a) => a.kind === "kantor").map((a) => a.name).join(", ") || "Belum ada kantor"}</dd></div>
+        <div><dt>Keluarga</dt><dd>{profile.family}</dd></div>
+      </dl>
+      <div className="mt-6 flex gap-4 text-sm">
+        <button disabled className="text-ash">Kelola aset (terkunci)</button>
+        <button disabled className="text-ash">Interaksi (terkunci)</button>
+      </div>
+      <p className="mt-4 text-xs text-mist">
+        Profil publik hanya untuk dilihat. <Link href="/login" className="text-cyber underline">Login untuk membuka dashboard milikmu.</Link>
       </p>
     </ChamferBox>
   );

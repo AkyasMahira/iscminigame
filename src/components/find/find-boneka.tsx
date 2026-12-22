@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChamferBox } from "@/components/chamfer-box";
 import { Skyline } from "@/components/hero";
 import { NewsReporter } from "@/components/mascots";
 import { ProfilePreview } from "@/components/find/profile-preview";
 import { NFC_MESSAGES, useNfc } from "@/components/find/use-nfc";
+import { QrScanner } from "@/components/find/qr-scanner";
+import { scannedCode } from "@/lib/codes";
 import {
   CODE_RE,
-  SAMPLE_PROFILES,
-  findProfile,
   normalizeCode,
   type BonekaProfile,
 } from "@/components/find/data";
@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 type Result =
   | { kind: "idle" }
   | { kind: "invalid" }
+  | { kind: "loading" }
+  | { kind: "error"; message: string }
   | { kind: "notfound"; code: string }
   | { kind: "found"; profile: BonekaProfile };
 
@@ -32,16 +34,27 @@ function NfcIcon({ className }: { className?: string }) {
 export function FindBoneka() {
   const [code, setCode] = useState("");
   const [result, setResult] = useState<Result>({ kind: "idle" });
+  const searchId = useRef(0);
 
-  const search = (raw: string) => {
+  const search = async (raw: string) => {
+    const id = ++searchId.current;
     const c = normalizeCode(raw);
     setCode(c);
     if (!CODE_RE.test(c)) return setResult({ kind: "invalid" });
-    const profile = findProfile(c);
-    setResult(profile ? { kind: "found", profile } : { kind: "notfound", code: c });
+    setResult({ kind: "loading" });
+    try {
+      const response = await fetch(`/api/find/${encodeURIComponent(c)}`, { cache: "no-store" });
+      const data = await response.json();
+      if (id !== searchId.current) return;
+      if (response.status === 404) setResult({ kind: "notfound", code: c });
+      else if (!response.ok) setResult({ kind: "error", message: data.error ?? "Pencarian gagal." });
+      else setResult({ kind: "found", profile: data });
+    } catch {
+      if (id === searchId.current) setResult({ kind: "error", message: "Tidak dapat menghubungi server. Coba lagi." });
+    }
   };
 
-  const nfc = useNfc((text) => search(text.split("/").pop() ?? text));
+  const nfc = useNfc((text) => { void search(scannedCode(text)); });
 
   return (
     <section className="relative flex-1 overflow-hidden px-4 pb-56 pt-28 sm:px-6 lg:px-8">
@@ -82,7 +95,7 @@ export function FindBoneka() {
                 aria-invalid={result.kind === "invalid"}
                 className="clip-chamfer-sm mt-1.5 w-full border border-white/10 bg-well px-3 py-3 font-mono text-sm tracking-[0.15em] text-white outline-none placeholder:text-ash focus:border-cyber focus:shadow-[0_0_14px_rgba(0,240,255,0.25)]"
               />
-              <p className="mt-1.5 text-xs text-ash">Contoh kode: WONL-7K2Q-9XPD</p>
+              <p className="mt-1.5 text-xs text-ash">Kode tercetak di dalam kemasan boneka.</p>
 
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <button
@@ -110,19 +123,7 @@ export function FindBoneka() {
                 {nfc.state !== "idle" && NFC_MESSAGES[nfc.state]}
               </p>
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-mist">
-                <span>Coba:</span>
-                {SAMPLE_PROFILES.map((p) => (
-                  <button
-                    key={p.code}
-                    type="button"
-                    onClick={() => search(p.code)}
-                    className="border border-white/10 px-2 py-1 font-mono tracking-wider text-cyber hover:border-cyber/60"
-                  >
-                    {p.code}
-                  </button>
-                ))}
-              </div>
+              <QrScanner onCode={(code) => { void search(code); }} />
             </form>
           </ChamferBox>
         </div>
@@ -132,6 +133,8 @@ export function FindBoneka() {
           {result.kind !== "found" && (
             <div className="clip-chamfer border border-cyber/30 bg-panel/60 px-4 py-8 text-center text-sm text-mist sm:py-10">
               {result.kind === "idle" && "Masukkan kode atau scan NFC untuk melihat kota boneka temanmu."}
+              {result.kind === "loading" && "Mencari profil…"}
+              {result.kind === "error" && <span className="text-blaze">{result.message}</span>}
               {result.kind === "invalid" && (
                 <span className="text-blaze">Format kode tidak valid. Gunakan format WONL-XXXX-XXXX.</span>
               )}
